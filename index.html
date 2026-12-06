@@ -401,6 +401,8 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .f-exc .ko li { color: var(--err); }
 .f-exc .ko s { text-decoration-thickness: 1.5px; }
 .sentence .ans.g-blank { width: 10ch; min-width: 0; }
+/* Un peu d’air autour des trous, pour que le cadre de saisie ne cache pas l’apostrophe ou la lettre d’à côté */
+.sentence .ans, .ans.tx-in, .text-body .ans.vo-blank { margin-inline: 5px; }
 /* Vocabulaire */
 .vo-table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .vo-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -3613,6 +3615,8 @@ BANK3.topics.forEach(t => t.ex.forEach((x, i) => { x.id = t.id + '-' + (i + 1); 
     return out;
   }
   function judge(input, accept, p, tense) {
+    // Une apostrophe tapée au début (« ’y » après « j’ ») ne compte pas : elle est déjà dans la phrase.
+    if (input && /^\s*['’‘`´]/.test(input) && !(accept || []).some(a => /^['’]/.test(a))) input = input.replace(/^\s*['’‘`´]+\s*/, '');
     const x = norm(input);
     if (!x) return 'empty';
     const c = candidates(accept, p, tense);
@@ -4575,7 +4579,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
   $('#hp-go').onclick = hipGo; $('#hp-skip').onclick = nextHip;
 
   /* ---------- Grammaire ---------- */
-  const G = { group: null, topic: null, order: [], cur: null, state: 'ask', done: 0, right: 0 };
+  const G = { group: null, topic: null, order: [], cur: null, state: 'ask', done: 0, right: 0, series: null };
   const GT = Object.fromEntries(BANK3.topics.map(t => [t.id, t]));
   const GKIND = { g: 'Complète', q: 'Choisis', t: 'Transforme' };
   const gStat = id => { const s = (P.gram || {})[id]; return s ? s : { ok: 0, n: 0 }; };
@@ -4599,7 +4603,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
       btn('mix', 'Tous les thèmes mélangés', ' mix', all, ts.flatMap(t => t.ex)));
   }
   function gOpenTopic(id) {
-    G.topic = id; G.order = []; G.done = G.right = 0;
+    G.topic = id; G.order = []; G.series = null; G.done = G.right = 0;
     renderGTopics(); $('#g-main').hidden = false;
     const fiche = $('#g-fiche');
     if (id === 'mix') fiche.hidden = true;
@@ -4620,9 +4624,28 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
       t.links && t.links.length ? h('p', { class: 'note', style: 'margin:0' }, 'Pour aller plus loin : ', t.links.map(([l, u], i) => [i ? ' · ' : '', h('a', { href: u, target: '_blank', rel: 'noopener' }, l)])) : '');
   }
   const gPool = () => G.topic === 'mix' ? BANK3.topics.filter(t => t.g === G.group).flatMap(t => t.ex) : GT[G.topic].ex;
+  // Série : chaque exercice du thème une fois ; à la fin, un message « Série terminée ! » au lieu de recommencer tout seul.
+  function gSeriesEnd() {
+    const S = G.series, skipped = S.total - S.done, perfect = S.done === S.total && S.right === S.total;
+    G.cur = null; G.state = 'end'; $('#g-go').hidden = true; $('#g-skip').hidden = true;
+    const restart = ids => { G.order = ids; G.series = ids ? { total: ids.length, done: 0, right: 0, wrong: [] } : null; if (!ids) G.order = []; nextG(); renderGTopics(); };
+    $('#g-card').replaceChildren(
+      h('p', { class: 'vo-word', style: 'margin:0' }, perfect ? 'Série terminée : sans faute !' : 'Série terminée !'),
+      h('p', { class: 'intro', style: 'margin:0' }, `Tu as fait ${S.done} exercice${S.done > 1 ? 's' : ''} sur ${S.total}`, skipped ? ` (${skipped} passé${skipped > 1 ? 's' : ''})` : '', ' : ', h('b', {}, `${S.right} bonne${S.right > 1 ? 's' : ''} réponse${S.right > 1 ? 's' : ''}`), '.'),
+      h('div', { class: 'actions' },
+        S.wrong.length ? h('button', { class: 'btn primary', type: 'button', onclick: () => restart(shuffle(S.wrong.slice())) }, `Refaire mes erreurs (${S.wrong.length})`) : '',
+        h('button', { class: S.wrong.length ? 'btn' : 'btn primary', type: 'button', onclick: () => restart(null) }, 'Recommencer la série'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => $('#g-topics').scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 'Choisir un autre thème')));
+    const c = $('#g-card'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    if (perfect) santa();
+    gStats();
+  }
   function nextG() {
     const items = gPool();
+    if (!G.order.length && G.series) return gSeriesEnd();
+    $('#g-skip').hidden = false;
     if (!G.order.length) G.order = shuffle(items).sort((a, b) => { const sa = P.gseen[a.id] || [0, 0], sb = P.gseen[b.id] || [0, 0]; return (sa[1] ? sa[0] / sa[1] : -1) - (sb[1] ? sb[0] / sb[1] : -1); }).map(x => x.id);
+    if (!G.series) G.series = { total: G.order.length, done: 0, right: 0, wrong: [] };
     const id = G.order.shift(); G.cur = items.find(x => x.id === id); G.state = 'ask';
     renderGItem($('#g-card'), G.cur, gGo, gAnswerQ);
     $('#g-go').textContent = 'Vérifier'; $('#g-go').hidden = G.cur.k === 'q';
@@ -4689,22 +4712,23 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     return { ok, fb, you: it.o[i] };
   }
   function gStats() {
-    const n = gPool().length;
-    $('#g-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${G.right} / ${G.done}`)), h('span', {}, 'Exercices : ', h('b', {}, n)));
+    const S = G.series, n = S ? S.total : gPool().length, pos = S ? (G.state === 'end' ? S.total : S.total - G.order.length) : 0;
+    $('#g-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${G.right} / ${G.done}`)), h('span', {}, 'Série : ', h('b', {}, `${pos} / ${n}`)));
   }
   function gGo() {
     if (G.state === 'shown') { nextG(); renderGTopics(); return; }
     const card = $('#g-card'), r = gCheck(card, G.cur); if (!r) return;
-    recG(G.cur, r.ok, r.you); G.done++; if (r.ok) G.right++;
+    recG(G.cur, r.ok, r.you); G.done++; if (r.ok) G.right++; gSeriesRec(r.ok);
     card.append(r.fb); G.state = 'shown'; $('#g-go').textContent = 'Suivant'; $('#g-go').hidden = false; $('#g-go').focus({ preventScroll: true }); gStats();
   }
   function gAnswerQ(i) {
     if (G.state === 'shown') return;
     const card = $('#g-card'), r = gPick(card, G.cur, i);
-    recG(G.cur, r.ok, r.you); G.done++; if (r.ok) G.right++;
+    recG(G.cur, r.ok, r.you); G.done++; if (r.ok) G.right++; gSeriesRec(r.ok);
     card.append(r.fb); G.state = 'shown'; $('#g-go').textContent = 'Suivant'; $('#g-go').hidden = false; $('#g-go').focus({ preventScroll: true }); gStats();
   }
-  $('#g-go').onclick = gGo; $('#g-skip').onclick = () => { nextG(); };
+  function gSeriesRec(ok) { const S = G.series; if (!S) return; S.done++; if (ok) S.right++; else S.wrong.push(G.cur.id); }
+  $('#g-go').onclick = gGo; $('#g-skip').onclick = () => { if (G.state !== 'end') nextG(); };
   BANK3.topics.forEach(t => { ERRCAT['g_' + t.id] = { name: t.name, tip: t.tip, go: () => { go(t.g); gOpenTopic(t.id); }, btn: 'Revoir la fiche et s’entraîner' }; });
 
   /* ---------- Vocabulaire ---------- */
