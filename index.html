@@ -392,6 +392,14 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .f-rule p { margin: 0 0 4px; }
 .f-rule ul { margin: 0; padding-left: 18px; font-style: italic; }
 .f-rule li { margin: 2px 0; }
+/* Exceptions et pièges, sous la fiche */
+.f-exc { border: 1.5px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px; }
+.f-exc > h4 { margin: 0; font-size: 16px; color: var(--warn); text-transform: uppercase; letter-spacing: .04em; }
+.f-exc .f-rules { gap: 12px 22px; }
+.f-exc .f-rule h4 { color: var(--ink); }
+.f-exc .ko { margin: 4px 0 0; padding: 0; list-style: none; font-style: normal; }
+.f-exc .ko li { color: var(--err); }
+.f-exc .ko s { text-decoration-thickness: 1.5px; }
 .sentence .ans.g-blank { width: 10ch; min-width: 0; }
 /* Vocabulaire */
 .vo-table { width: 100%; border-collapse: collapse; font-size: 16px; }
@@ -1866,13 +1874,26 @@ const BANK3 = {
     },
     {
       id: 'eny', g: 'pronoms', name: 'Les pronoms EN et Y',
-      tip: 'Y remplace un lieu ou « à + chose ». EN remplace « de + nom », un partitif (du, de la, des) ou une quantité (le nombre reste).',
+      tip: 'Y remplace un lieu ou « à + chose ». EN remplace « de + chose / lieu », un partitif (du, de la, des) ou une quantité (le nombre reste). Pour une personne, c’est différent : lis les exceptions sous la fiche.',
       fiche: [
         ['Y : un lieu', 'Avec à, en, dans, chez, sur…', ['Tu vas à Paris ? — Oui, j’y vais demain.', 'Il est chez lui ? — Oui, il y est.']],
-        ['Y : à + chose', 'Penser à, s’intéresser à, répondre à, participer à… (pour une personne : à lui, à elle).', ['Tu penses à ton examen ? — Oui, j’y pense.', 'Tu penses à ta sœur ? — Oui, je pense à elle.']],
-        ['EN : de + nom', 'Venir de, parler de, avoir besoin de, s’occuper de…', ['Tu reviens de la plage ? — Oui, j’en reviens.', 'Il a besoin de son ordinateur ? — Oui, il en a besoin.']],
+        ['Y : à + chose', 'Penser à, s’intéresser à, répondre à, participer à, s’habituer à… seulement pour une chose ou une idée (pour une personne : voir les exceptions).', ['Tu penses à ton examen ? — Oui, j’y pense.', 'Tu as répondu à son message ? — Oui, j’y ai répondu.']],
+        ['EN : de + chose ou lieu', 'Venir de, parler de, avoir besoin de, s’occuper de, se souvenir de… (pour une personne : voir les exceptions).', ['Tu reviens de la plage ? — Oui, j’en reviens.', 'Il a besoin de son ordinateur ? — Oui, il en a besoin.']],
         ['EN : quantité', 'Avec du, de la, des, ou un nombre / une quantité (le nombre reste à la fin).', ['Tu veux du café ? — Oui, j’en veux.', 'Tu as des frères ? — Oui, j’en ai deux.', 'Il y a beaucoup de monde ? — Oui, il y en a beaucoup.']],
         ['Place', 'Comme les autres pronoms. À l’impératif affirmatif, le -s revient devant y et en.', ['Je n’y vais pas.', 'Vas-y ! Manges-en !']]
+      ],
+      exc: [
+        ['À + personne → lui / leur, pas y', 'Avec la plupart des verbes (parler à, téléphoner à, répondre à, écrire à, donner à, demander à…), une personne se remplace par le pronom COI lui / leur, placé devant le verbe.',
+          ['Tu as téléphoné à Paul ? — Oui, je lui ai téléphoné.', 'Tu réponds à tes parents ? — Oui, je leur réponds.', 'Mais : Tu réponds à la lettre ? — Oui, j’y réponds.'],
+          ['J’y ai téléphoné (à Paul).', 'J’y réponds (à mes parents).']],
+        ['Penser à + personne → à lui, à elle, à eux, à elles', 'Avec quelques verbes, ni y ni lui / leur : on garde à + pronom tonique, après le verbe. Les plus fréquents : penser à, songer à, s’intéresser à, faire attention à, s’habituer à, tenir à, se fier à.',
+          ['Tu penses à ta sœur ? — Oui, je pense à elle.', 'Il s’intéresse à ses élèves ? — Oui, il s’intéresse à eux.', 'Fais attention aux enfants ! → Fais attention à eux !', 'Mais : Tu penses à ton examen ? — Oui, j’y pense.'],
+          ['J’y pense (à ma sœur).', 'Je lui pense.']],
+        ['De + personne → de lui, d’elle, d’eux, d’elles, pas en', 'Avec parler de, avoir besoin de, s’occuper de, se souvenir de, avoir peur de, être fier de…, une personne se remplace par de + pronom tonique, après le verbe.',
+          ['Tu parles de ton frère ? — Oui, je parle de lui.', 'Tu te souviens de tes professeurs ? — Oui, je me souviens d’eux.', 'Mais : Tu te souviens de ce voyage ? — Oui, je m’en souviens.'],
+          ['J’en parle (de mon frère).', 'Je m’en souviens (de mes professeurs).']],
+        ['Quantité de personnes → en est correct', 'Quand on compte des personnes (un nombre, beaucoup de, plusieurs…), en est normal, comme pour les choses.',
+          ['Tu as des frères ? — Oui, j’en ai deux.', 'Il y a beaucoup d’élèves ? — Oui, il y en a beaucoup.'], []],
       ],
       note: 'Avec en, le participe passé ne s’accorde pas : Des pommes ? J’en ai acheté.',
       links: [],
@@ -1906,7 +1927,19 @@ const BANK3 = {
         { k: 'q', s: 'Tu as répondu à son message ? — Non, je n’___ ai pas encore répondu.', o: ['y', 'en', 'lui'], c: 0, w: 'Répondre à + chose → y.' },
         { k: 'q', s: 'Il y a des fautes dans ma lettre ? — Oui, il y ___ a trois.', o: ['en', 'y', 'les'], c: 0, w: 'Quantité → il y en a.' },
         { k: 't', i: 'Remplace « au cinéma » par un pronom.', f: 'Nous allons au cinéma ce soir.', a: ['Nous y allons ce soir.'], w: 'Lieu → y, devant le verbe.' },
-        { k: 't', i: 'Remplace « de la salade » par un pronom.', f: 'Je vais acheter de la salade.', a: ['Je vais en acheter.'], w: 'Partitif → en, devant l’infinitif.' }
+        { k: 't', i: 'Remplace « de la salade » par un pronom.', f: 'Je vais acheter de la salade.', a: ['Je vais en acheter.'], w: 'Partitif → en, devant l’infinitif.' },
+        { k: 'g', s: 'Tu as téléphoné à ton père ? — Oui, je ___ ai téléphoné hier.', a: ['lui'], w: 'Téléphoner à + personne → lui (COI), pas y.' },
+        { k: 'g', s: 'Tu parles souvent de ta mère ? — Oui, je parle souvent d’___.', a: ['elle'], w: 'Parler de + personne → de lui / d’elle, pas en.' },
+        { k: 'g', s: 'Elle a trois enfants ? — Oui, elle ___ a trois.', a: ['en'], w: 'Quantité de personnes → en + le nombre : c’est correct.' },
+        { k: 'q', s: 'Tu penses encore à ton ancien professeur ? — Oui, ___.', o: ['je pense encore à lui', 'j’y pense encore', 'je lui pense encore'], c: 0, w: 'Penser à + personne → à lui / à elle (ni y, ni lui).' },
+        { k: 'q', s: 'Tu t’intéresses à ce chanteur ? — Oui, ___.', o: ['je m’intéresse beaucoup à lui', 'je m’y intéresse beaucoup', 'je lui intéresse beaucoup'], c: 0, w: 'S’intéresser à + personne → à lui / à elle.' },
+        { k: 'q', s: 'Tu as répondu à tes grands-parents ? — Oui, ___.', o: ['je leur ai répondu', 'j’y ai répondu', 'j’en ai répondu'], c: 0, w: 'Répondre à + personne → leur (COI pluriel).' },
+        { k: 'q', s: 'Tu as répondu à leur lettre ? — Oui, ___.', o: ['j’y ai répondu', 'je leur ai répondu', 'je lui ai répondu'], c: 0, w: 'Répondre à + chose → y.' },
+        { k: 'q', s: 'Tu as besoin de tes parents ? — Oui, j’ai besoin ___.', o: ['d’eux', 'en', 'leur'], c: 0, w: 'Avoir besoin de + personne → d’eux / d’elles.' },
+        { k: 'q', s: 'Fais attention aux enfants ! → Fais attention ___ !', o: ['à eux', 'y', 'leur'], c: 0, w: 'Faire attention à + personne → à eux.' },
+        { k: 't', i: 'Remplace « à Sophie » par un pronom.', f: 'Je pense souvent à Sophie.', a: ['Je pense souvent à elle.'], w: 'Penser à + personne → à elle, après le verbe.' },
+        { k: 't', i: 'Remplace « à mes voisins » par un pronom.', f: 'J’ai parlé à mes voisins.', a: ['Je leur ai parlé.'], w: 'Parler à + personnes → leur, devant l’auxiliaire.' },
+        { k: 't', i: 'Remplace « de ce film » par un pronom.', f: 'Je me souviens de ce film.', a: ['Je m’en souviens.'], w: 'Se souvenir de + chose → en (pour une personne : de lui / d’elle).' },
       ]
     },
     {
@@ -4579,6 +4612,10 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     $('#g-fiche-body').replaceChildren(
       h('p', { class: 'f-tip' }, t.tip),
       h('div', { class: 'f-rules' }, t.fiche.map(([lab, expl, exs]) => h('div', { class: 'f-rule' }, h('h4', {}, lab), expl ? h('p', {}, expl) : '', exs.length ? h('ul', {}, exs.map(e => h('li', {}, e, ' ', speakBtn(e)))) : ''))),
+      t.exc && t.exc.length ? h('div', { class: 'f-exc' }, h('h4', {}, '⚠ Exceptions et pièges'),
+        h('div', { class: 'f-rules' }, t.exc.map(([lab, expl, exs, ko]) => h('div', { class: 'f-rule' }, h('h4', {}, lab), expl ? h('p', {}, expl) : '',
+          exs.length ? h('ul', {}, exs.map(e => h('li', {}, e, ' ', speakBtn(e)))) : '',
+          ko && ko.length ? h('ul', { class: 'ko' }, ko.map(e => h('li', {}, '✗ ', h('s', {}, e)))) : '')))) : '',
       t.note ? h('p', { class: 'note', style: 'margin:0' }, t.note) : '',
       t.links && t.links.length ? h('p', { class: 'note', style: 'margin:0' }, 'Pour aller plus loin : ', t.links.map(([l, u], i) => [i ? ' · ' : '', h('a', { href: u, target: '_blank', rel: 'noopener' }, l)])) : '');
   }

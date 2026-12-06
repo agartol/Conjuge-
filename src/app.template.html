@@ -385,6 +385,14 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .f-rule p { margin: 0 0 4px; }
 .f-rule ul { margin: 0; padding-left: 18px; font-style: italic; }
 .f-rule li { margin: 2px 0; }
+/* Exceptions et pièges, sous la fiche */
+.f-exc { border: 1.5px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px; }
+.f-exc > h4 { margin: 0; font-size: 16px; color: var(--warn); text-transform: uppercase; letter-spacing: .04em; }
+.f-exc .f-rules { gap: 12px 22px; }
+.f-exc .f-rule h4 { color: var(--ink); }
+.f-exc .ko { margin: 4px 0 0; padding: 0; list-style: none; font-style: normal; }
+.f-exc .ko li { color: var(--err); }
+.f-exc .ko s { text-decoration-thickness: 1.5px; }
 .sentence .ans.g-blank { width: 10ch; min-width: 0; }
 /* Vocabulaire */
 .vo-table { width: 100%; border-collapse: collapse; font-size: 16px; }
@@ -2029,6 +2037,10 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     $('#g-fiche-body').replaceChildren(
       h('p', { class: 'f-tip' }, t.tip),
       h('div', { class: 'f-rules' }, t.fiche.map(([lab, expl, exs]) => h('div', { class: 'f-rule' }, h('h4', {}, lab), expl ? h('p', {}, expl) : '', exs.length ? h('ul', {}, exs.map(e => h('li', {}, e, ' ', speakBtn(e)))) : ''))),
+      t.exc && t.exc.length ? h('div', { class: 'f-exc' }, h('h4', {}, '⚠ Exceptions et pièges'),
+        h('div', { class: 'f-rules' }, t.exc.map(([lab, expl, exs, ko]) => h('div', { class: 'f-rule' }, h('h4', {}, lab), expl ? h('p', {}, expl) : '',
+          exs.length ? h('ul', {}, exs.map(e => h('li', {}, e, ' ', speakBtn(e)))) : '',
+          ko && ko.length ? h('ul', { class: 'ko' }, ko.map(e => h('li', {}, '✗ ', h('s', {}, e)))) : '')))) : '',
       t.note ? h('p', { class: 'note', style: 'margin:0' }, t.note) : '',
       t.links && t.links.length ? h('p', { class: 'note', style: 'margin:0' }, 'Pour aller plus loin : ', t.links.map(([l, u], i) => [i ? ' · ' : '', h('a', { href: u, target: '_blank', rel: 'noopener' }, l)])) : '');
   }
