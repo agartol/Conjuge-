@@ -142,6 +142,17 @@ const BANK2 = {
     { id: 'h307', k: 3, s: 'Si j’[avoir] ton numéro, je t’[appeler].', a: [['avais eu'], ['aurais appelé']], w: 'Si + plus-que-parfait → conditionnel passé.' },
     { id: 'h308', k: 3, s: 'Si tu me l’[dire], je t’[aider].', a: [['avais dit'], ['aurais aidé']], w: 'Si + plus-que-parfait → conditionnel passé.' },
     { id: 'h309', k: 3, s: 'Ils [être] contents si tu [venir] à la fête.', a: [['auraient été'], ['étais venu', 'étais venue', 'étais venu(e)']], w: 'Conditionnel passé + si + plus-que-parfait.' },
+    // tipo 4 (mixte): si + plus-que-parfait → conditionnel présent
+    { id: 'h401', k: 4, s: 'Si j’[dormir] plus hier soir, je [être] moins fatigué aujourd’hui.', a: [['avais dormi'], ['serais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h402', k: 4, s: 'Si tu [prendre] ton parapluie, tu [être] au sec maintenant.', a: [['avais pris'], ['serais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h403', k: 4, s: 'Si nous [partir] plus tôt, nous [être] déjà à Paris.', a: [['étions partis', 'étions parties', 'étions parti(e)s'], ['serions']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h404', k: 4, s: 'Si elle [étudier] la médecine, elle [être] médecin aujourd’hui.', a: [['avait étudié'], ['serait']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h405', k: 4, s: 'Si j’[accepter] ce travail, j’[habiter] maintenant à Lyon.', a: [['avais accepté'], ['habiterais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h406', k: 4, s: 'Si vous [réserver], vous [avoir] une table maintenant.', a: [['aviez réservé'], ['auriez']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h407', k: 4, s: 'Si tu [écouter] le professeur, tu [comprendre] l’exercice maintenant.', a: [['avais écouté'], ['comprendrais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h408', k: 4, s: 'S’il [faire] beau hier, les routes [être] sèches aujourd’hui.', a: [['avait fait'], ['seraient']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h409', k: 4, s: 'Si nous [acheter] cette maison, nous [vivre] à la campagne maintenant.', a: [['avions acheté'], ['vivrions']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h410', k: 4, s: 'Si j’[apprendre] le piano enfant, je [savoir] jouer aujourd’hui.', a: [['avais appris'], ['saurais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
   ],
 
   consignas: [

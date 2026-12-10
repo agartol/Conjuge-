@@ -415,7 +415,7 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .chip.kind { background: var(--accent-soft); color: var(--accent); }
 button.chip.kind[aria-pressed="false"] { background: transparent; color: var(--muted); border-color: var(--line); }
 button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
-.hip-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hip-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .htype { display: grid; gap: 4px; }
 .htype p { margin: 0; }
 .htype b { color: var(--accent); }
@@ -1975,11 +1975,12 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     1: { name: 'Type 1 · réel', rule: 'si + présent → futur simple (ou présent / impératif)', ex: 'Si tu viens, on ira au cinéma.' },
     2: { name: 'Type 2 · peu probable ou irréel', rule: 'si + imparfait → conditionnel présent', ex: 'Si j’avais le temps, je viendrais.' },
     3: { name: 'Type 3 · irréel dans le passé', rule: 'si + plus-que-parfait → conditionnel passé', ex: 'Si j’avais su, je serais venu.' },
+    4: { name: 'Mixte · passé → présent', rule: 'si + plus-que-parfait → conditionnel présent (conséquence aujourd’hui)', ex: 'Si j’avais dormi, je ne serais pas fatigué maintenant.' },
   };
   $('#hp-types').replaceChildren(...Object.entries(HT).map(([k, x]) => h('div', { class: 'card card-pad htype', 'data-k': k }, h('b', {}, x.name), h('p', {}, x.rule), h('p', { class: 'note' }, x.ex))),
     h('p', { class: 'note', style: 'grid-column:1/-1;margin:0' }, 'Règle d’or : jamais de futur ni de conditionnel après « si ». Plus-que-parfait = avoir / être à l’imparfait + participe ; conditionnel passé = avoir / être au conditionnel + participe.'));
-  const HP = { kinds: new Set(['1', '2', '3']), order: [], cur: null, state: 'ask', done: 0, right: 0 };
-  ['1', '2', '3'].forEach(k => $('#hp-filter').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: () => { if (HP.kinds.has(k)) { if (HP.kinds.size > 1) HP.kinds.delete(k); } else HP.kinds.add(k); document.querySelectorAll('#hp-filter button').forEach(b => b.setAttribute('aria-pressed', String(HP.kinds.has(b.dataset.k)))); HP.order = []; nextHip(); } }, HT[k].name)));
+  const HP = { kinds: new Set(['1', '2', '3', '4']), order: [], cur: null, state: 'ask', done: 0, right: 0 };
+  ['1', '2', '3', '4'].forEach(k => $('#hp-filter').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: () => { if (HP.kinds.has(k)) { if (HP.kinds.size > 1) HP.kinds.delete(k); } else HP.kinds.add(k); document.querySelectorAll('#hp-filter button').forEach(b => b.setAttribute('aria-pressed', String(HP.kinds.has(b.dataset.k)))); HP.order = []; nextHip(); } }, HT[k].name)));
   function hipNodes(it, mk) {
     const parts = it.s.split(/(\[[^\]]+\])/); let n = 0;
     return h('p', { class: 'sentence' }, parts.map(seg => { const m = seg.match(/^\[([^\]]+)\]$/); if (!m) return seg; const i = n++; return [mk(i, it.a[i]), ' ', h('span', { class: 'inf' }, '(' + m[1] + ')')]; }));

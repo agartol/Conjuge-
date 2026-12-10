@@ -70,7 +70,7 @@ window.claude = { use: async n => n === 'sample' ? mockSample : null };`;
   await page.click('.tab[data-view="hipotesis"]'); let hpFail = 0;
   for (let i = 0; i < B2.hipotesis.length; i++) {
     const s = (await page.textContent('#hp-card .sentence')).replace(/\s+/g, ' ');
-    const it = B2.hipotesis.find(x => s.includes(x.s.split('[')[0].trim().slice(0, 12)) && s.includes(x.s.split(']').pop().trim().slice(0, 8)));
+    const it = B2.hipotesis.find(x => x.s.split(/\[[^\]]+\]/).every(seg => s.includes(seg.trim())));
     await page.evaluate(a => a.forEach((x, k) => { document.getElementById('hp-in-' + k).value = x[0]; }), it.a);
     await page.click('#hp-go'); const fb = await page.textContent('#hp-card .feedback'); if (!fb.startsWith('Correct')) { hpFail++; console.log('HP FAIL', it.id, fb.slice(0, 60)); }
     if (i === 0) await page.screenshot({ path: 'shots/n-hip.png' });

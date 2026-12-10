@@ -422,7 +422,7 @@ select { background: var(--panel); border: 1px solid var(--line); border-radius:
 .chip.kind { background: var(--accent-soft); color: var(--accent); }
 button.chip.kind[aria-pressed="false"] { background: transparent; color: var(--muted); border-color: var(--line); }
 button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
-.hip-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hip-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .htype { display: grid; gap: 4px; }
 .htype p { margin: 0; }
 .htype b { color: var(--accent); }
@@ -1504,6 +1504,17 @@ const BANK2 = {
     { id: 'h307', k: 3, s: 'Si j’[avoir] ton numéro, je t’[appeler].', a: [['avais eu'], ['aurais appelé']], w: 'Si + plus-que-parfait → conditionnel passé.' },
     { id: 'h308', k: 3, s: 'Si tu me l’[dire], je t’[aider].', a: [['avais dit'], ['aurais aidé']], w: 'Si + plus-que-parfait → conditionnel passé.' },
     { id: 'h309', k: 3, s: 'Ils [être] contents si tu [venir] à la fête.', a: [['auraient été'], ['étais venu', 'étais venue', 'étais venu(e)']], w: 'Conditionnel passé + si + plus-que-parfait.' },
+    // tipo 4 (mixte): si + plus-que-parfait → conditionnel présent
+    { id: 'h401', k: 4, s: 'Si j’[dormir] plus hier soir, je [être] moins fatigué aujourd’hui.', a: [['avais dormi'], ['serais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h402', k: 4, s: 'Si tu [prendre] ton parapluie, tu [être] au sec maintenant.', a: [['avais pris'], ['serais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h403', k: 4, s: 'Si nous [partir] plus tôt, nous [être] déjà à Paris.', a: [['étions partis', 'étions parties', 'étions parti(e)s'], ['serions']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h404', k: 4, s: 'Si elle [étudier] la médecine, elle [être] médecin aujourd’hui.', a: [['avait étudié'], ['serait']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h405', k: 4, s: 'Si j’[accepter] ce travail, j’[habiter] maintenant à Lyon.', a: [['avais accepté'], ['habiterais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h406', k: 4, s: 'Si vous [réserver], vous [avoir] une table maintenant.', a: [['aviez réservé'], ['auriez']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h407', k: 4, s: 'Si tu [écouter] le professeur, tu [comprendre] l’exercice maintenant.', a: [['avais écouté'], ['comprendrais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h408', k: 4, s: 'S’il [faire] beau hier, les routes [être] sèches aujourd’hui.', a: [['avait fait'], ['seraient']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h409', k: 4, s: 'Si nous [acheter] cette maison, nous [vivre] à la campagne maintenant.', a: [['avions acheté'], ['vivrions']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
+    { id: 'h410', k: 4, s: 'Si j’[apprendre] le piano enfant, je [savoir] jouer aujourd’hui.', a: [['avais appris'], ['saurais']], w: 'Hypothèse mixte : si + plus-que-parfait (passé) → conditionnel présent (conséquence dans le présent).' },
   ],
 
   consignas: [
@@ -4324,6 +4335,135 @@ const BANK3 = {
         { k: 't', i: 'Mets le verbe entre parenthèses au futur antérieur.', f: 'Quand tu (lire) ce livre, tu me le prêteras.', a: ['Quand tu auras lu ce livre, tu me le prêteras.'], w: 'Futur antérieur : avoir au futur + participe.' },
         { k: 't', i: 'Relie avec « après être » + participe passé.', f: 'Elle est rentrée. Puis elle s’est couchée.', a: ['Après être rentrée, elle s’est couchée.'], w: 'Après être + participe accordé avec le sujet.' }
       ]
+    },
+    {
+      id: 'partger', g: 'phrase', name: 'Participe présent et gérondif',
+      tip: 'Gérondif = en + participe présent (même sujet que le verbe principal) : simultanéité, manière, cause, condition. Participe présent seul = qui + verbe, ou une cause (surtout à l’écrit).',
+      fiche: [
+        ['Formation', 'Radical de nous au présent + -ant. Trois irréguliers : être → étant, avoir → ayant, savoir → sachant. Le participe présent est invariable.', ['nous parlons → parlant ; nous finissons → finissant ; nous faisons → faisant', 'étant, ayant, sachant']],
+        ['Le gérondif : en + participe présent', 'Le sujet est le même que celui du verbe principal. Il exprime la simultanéité, la manière, la cause ou la condition.', ['Elle étudie en écoutant de la musique.', 'Il s’est fait mal en tombant.', 'En partant maintenant, tu arriveras à l’heure.']],
+        ['Le participe présent seul', 'Il complète un nom (= qui + verbe), surtout à l’écrit et dans les annonces. En début de phrase, il peut exprimer la cause.', ['Les étudiants parlant espagnol peuvent s’inscrire.', 'Étant malade, je reste à la maison.']],
+        ['Comment choisir ?', 'Il complète un nom → participe présent (sans en). Il répond à comment ? quand ? à quelle condition ? → gérondif (avec en). Le gérondif se rapporte toujours au sujet de la phrase.', ['J’ai vu Paul sortant du cinéma. (Paul sortait)', 'J’ai vu Paul en sortant du cinéma. (c’est moi qui sortais)']],
+        ['Tout en + participe présent', 'Insiste sur la simultanéité ou marque une opposition.', ['Il travaille tout en écoutant la radio.', 'Tout en étant riche, il vit simplement.']]
+      ],
+      exc: [
+        ['Être, avoir, savoir : étant, ayant, sachant', '',
+          ['Étant fatigué, il est rentré.', 'Ayant faim, j’ai mangé.', 'Sachant la vérité, elle s’est tue.'],
+          ['Savant la vérité, elle s’est tue.']],
+        ['Le radical vient de nous', '',
+          ['nous faisons → faisant, nous voyons → voyant, nous prenons → prenant, nous buvons → buvant'],
+          ['prendant', 'voiant', 'boivant']],
+        ['Le participe présent est invariable', 'Ne le confonds pas avec l’adjectif verbal (une personne charmante).',
+          ['Des femmes parlant trois langues.'],
+          ['Des femmes parlantes trois langues.']],
+        ['Le sujet du gérondif = le sujet de la phrase', '',
+          ['En arrivant à la gare, j’ai vu que le train était parti.'],
+          ['En arrivant à la gare, le train était parti.']],
+      ],
+      note: 'À l’oral, on utilise surtout le gérondif ; le participe présent seul appartient plutôt à l’écrit.',
+      links: [],
+      ex: [
+        { k: 'g', s: 'Elle étudie en ___ (écouter) de la musique.', a: ['écoutant'], w: 'Gérondif : simultanéité, même sujet.' },
+        { k: 'g', s: 'Nous cherchons un appartement ___ (avoir) un grand balcon.', a: ['ayant'], w: 'Participe présent = qui a ; avoir → ayant.' },
+        { k: 'g', s: '___ (être) malade, je reste au lit.', a: ['étant'], w: 'Participe présent de cause ; être → étant.' },
+        { k: 'g', s: 'Il s’est fait mal au dos en ___ (faire) trop de sport.', a: ['faisant'], w: 'Gérondif de cause ; nous faisons → faisant.' },
+        { k: 'g', s: 'Les enfants ___ (jouer) dans le jardin font beaucoup de bruit.', a: ['jouant'], w: 'Participe présent = qui jouent.' },
+        { k: 'g', s: 'J’ai appris l’anglais en ___ (vivre) à Londres.', a: ['vivant'], w: 'Gérondif de manière.' },
+        { k: 'g', s: 'C’est un tableau ___ (représenter) une tempête.', a: ['représentant'], w: 'Participe présent = qui représente.' },
+        { k: 'g', s: 'Tu as laissé la porte ouverte en ___ (sortir) ce matin.', a: ['sortant'], w: 'Gérondif : au moment où tu es sorti.' },
+        { k: 'g', s: '___ (savoir) qu’il était en retard, il a pris un taxi.', a: ['sachant'], w: 'Savoir → sachant (irrégulier).' },
+        { k: 'g', s: 'En ___ (prendre) le métro, tu arriveras plus vite.', a: ['prenant'], w: 'Gérondif de condition ; nous prenons → prenant.' },
+        { k: 'g', s: 'Il lit le journal en ___ (boire) son café.', a: ['buvant'], w: 'Nous buvons → buvant.' },
+        { k: 'g', s: 'On cherche un serveur ___ (parler) anglais.', a: ['parlant'], w: 'Participe présent = qui parle.' },
+        { k: 'g', s: 'Elle s’est cassé la jambe en ___ (descendre) l’escalier.', a: ['descendant'], w: 'Gérondif : au moment où elle descendait.' },
+        { k: 'g', s: 'En ___ (lire) ce livre, j’ai découvert un auteur passionnant.', a: ['lisant'], w: 'Nous lisons → lisant.' },
+        { k: 'g', s: 'Les personnes ___ (vouloir) participer doivent s’inscrire.', a: ['voulant'], w: 'Participe présent = qui veulent.' },
+        { k: 'g', s: 'Il est tombé en ___ (courir).', a: ['courant'], w: 'Gérondif de manière.' },
+        { k: 'q', s: 'La fille ___ cinq langues est ma cousine.', o: ['parlant', 'en parlant', 'parlante'], c: 0, w: 'Complète un nom (= qui parle) → participe présent, invariable.' },
+        { k: 'q', s: 'Je me suis endormi ___ la télé.', o: ['en regardant', 'regardant', 'en regardé'], c: 0, w: 'Simultanéité, même sujet → gérondif.' },
+        { k: 'q', s: '___ le bus de 8 heures, tu arriveras à l’heure.', o: ['En prenant', 'En prendant', 'En pris'], c: 0, w: 'Condition → gérondif ; nous prenons → prenant.' },
+        { k: 'q', s: 'Les étudiants ___ fini peuvent sortir.', o: ['ayant', 'avant', 'en ayant'], c: 0, w: 'Ayant + participe = qui ont (fini).' },
+        { k: 'q', s: '___ fatiguée, elle n’est pas venue.', o: ['Étant', 'Été', 'En été'], c: 0, w: 'Cause → étant.' },
+        { k: 'q', s: 'C’est une histoire ___ peur.', o: ['faisant', 'en faisant', 'faisante'], c: 0, w: 'Participe présent = qui fait peur.' },
+        { k: 'q', s: 'Ne téléphone pas ___ !', o: ['en conduisant', 'conduisant', 'en conduit'], c: 0, w: 'Simultanéité → gérondif.' },
+        { k: 'q', s: 'Il travaille ___ écoutant la radio.', o: ['tout en', 'tout', 'en tout'], c: 0, w: 'Tout en + participe présent : simultanéité.' },
+        { k: 'q', s: '___ la vérité, elle n’a rien dit.', o: ['Sachant', 'Savant', 'En savant'], c: 0, w: 'Savoir → sachant.' },
+        { k: 'q', s: 'Il a trouvé son portefeuille ___ sa chambre.', o: ['en rangeant', 'en rangeait', 'en rangé'], c: 0, w: 'Gérondif : en + participe présent.' },
+        { k: 't', i: 'Remplace la relative par un participe présent.', f: 'Les étudiants qui habitent loin peuvent arriver en retard.', a: ['Les étudiants habitant loin peuvent arriver en retard.'], w: 'Qui habitent → habitant.' },
+        { k: 't', i: 'Relie avec un gérondif.', f: 'Je cuisine. J’écoute la radio en même temps.', a: ['Je cuisine en écoutant la radio.', 'J’écoute la radio en cuisinant.'], w: 'Simultanéité, même sujet → gérondif.' },
+        { k: 't', i: 'Remplace « Comme il était fatigué » par un participe présent.', f: 'Comme il était fatigué, il est rentré tôt.', a: ['Étant fatigué, il est rentré tôt.'], w: 'Cause → étant.' },
+        { k: 't', i: 'Exprime la condition avec un gérondif.', f: 'Si tu pars maintenant, tu arriveras à l’heure.', a: ['En partant maintenant, tu arriveras à l’heure.'], w: 'Si + présent → en + participe présent.' },
+        { k: 't', i: 'Remplace la relative par un participe présent.', f: 'On cherche une personne qui sait conduire.', a: ['On cherche une personne sachant conduire.'], w: 'Qui sait → sachant.' },
+        { k: 't', i: 'Relie avec un gérondif (manière).', f: 'Il a appris le français. Il regardait des films.', a: ['Il a appris le français en regardant des films.'], w: 'Comment ? → gérondif.' },
+        { k: 't', i: 'Remplace la relative par un participe présent.', f: 'Les voyageurs qui ont un billet peuvent monter.', a: ['Les voyageurs ayant un billet peuvent monter.'], w: 'Qui ont → ayant.' }
+      ]
+    },
+    {
+      id: 'regret', g: 'idees', name: 'Exprimer un regret ou un reproche',
+      tip: 'Conditionnel passé (avoir / être au conditionnel + participe). Regret : j’aurais dû, j’aurais aimé, il aurait fallu, si seulement j’avais… Reproche : tu aurais pu, tu aurais dû, tu n’aurais pas dû.',
+      fiche: [
+        ['Le conditionnel passé', 'avoir ou être au conditionnel présent + participe passé.', ['j’aurais dû, tu aurais pu, il aurait fallu', 'elle serait venue, nous nous serions amusés']],
+        ['Exprimer un regret', 'j’aurais dû + infinitif ; j’aurais aimé / voulu + infinitif ; il aurait fallu + infinitif ; je regrette de + infinitif passé ; si seulement + plus-que-parfait.', ['J’aurais dû écouter mes parents.', 'Il aurait fallu partir plus tôt.', 'Je regrette de ne pas être venu.', 'Si seulement j’avais su !']],
+        ['Faire un reproche', 'tu aurais pu / dû + infinitif ; vous auriez pu… ; tu n’aurais pas dû + infinitif.', ['Tu aurais pu me prévenir !', 'Vous auriez dû appeler.', 'Tu n’aurais pas dû dire ça.']],
+        ['Regret et conséquence', 'si + plus-que-parfait → conditionnel passé (conséquence passée) ou conditionnel présent (conséquence actuelle).', ['Si j’avais mis un réveil, je n’aurais pas raté mon train.', 'Si j’avais étudié, je serais plus tranquille maintenant.']]
+      ],
+      exc: [
+        ['Devoir, pouvoir au conditionnel passé + infinitif', 'Le participe passé est dû / pu ; le verbe qui suit reste à l’infinitif.',
+          ['J’aurais dû partir.', 'Tu aurais pu m’aider.'],
+          ['J’aurais dû parti.', 'Tu aurais pu m’aidé.']],
+        ['Il aurait fallu : falloir n’existe qu’avec il', '',
+          ['Il aurait fallu réserver.'],
+          ['Il aurait fallut réserver.', 'J’aurais fallu réserver.']],
+        ['Dû avec accent circonflexe', 'Seulement au masculin singulier (dû) ; due, dus, dues sans accent.',
+          ['J’aurais dû le savoir.'],
+          ['J’aurais du le savoir.']],
+        ['Si seulement + plus-que-parfait, jamais conditionnel', '',
+          ['Si seulement j’avais su !'],
+          ['Si seulement j’aurais su !']],
+        ['La négation encadre l’auxiliaire', '',
+          ['Tu n’aurais pas dû partir.'],
+          ['Tu aurais pas dû partir (oral familier).']],
+        ['Regretter de + infinitif passé', 'Même sujet → de + infinitif ; deux sujets → que + subjonctif.',
+          ['Je regrette d’être parti.', 'Je regrette que tu sois parti.'],
+          ['Je regrette que je suis parti.']],
+      ],
+      note: 'Le même conditionnel passé sert aussi à donner une information non confirmée (style journalistique) : l’accident aurait fait deux blessés.',
+      links: [],
+      ex: [
+        { k: 'g', s: 'Je ___ (devoir) écouter mes parents : ma vie serait différente aujourd’hui.', a: ['aurais dû'], w: 'Regret : devoir au conditionnel passé.' },
+        { k: 'g', s: 'Il ___ (falloir) faire autrement pour gagner le match.', a: ['aurait fallu'], w: 'Regret : il aurait fallu.' },
+        { k: 'g', s: 'J’ai raté mon train. Je ___ (devoir) mettre une alarme.', a: ['aurais dû'], w: 'Regret : j’aurais dû.' },
+        { k: 'g', s: 'Tu ___ (pouvoir) me prévenir que tu avais du retard !', a: ['aurais pu'], w: 'Reproche : tu aurais pu.' },
+        { k: 'g', s: 'Vous ___ (pouvoir) nous aider au lieu de rester assis !', a: ['auriez pu'], w: 'Reproche : vous auriez pu.' },
+        { k: 'g', s: 'Il ___ (pouvoir) faire un effort pour ranger sa chambre.', a: ['aurait pu'], w: 'Reproche : il aurait pu.' },
+        { k: 'g', s: 'J’___ (aimer) voir ce film au cinéma, mais il ne passe plus.', a: ['aurais aimé'], w: 'Regret : j’aurais aimé.' },
+        { k: 'g', s: 'Nous ___ (vouloir) venir, mais nous étions malades.', a: ['aurions voulu'], w: 'Regret : nous aurions voulu.' },
+        { k: 'g', s: 'Tu n’___ pas dû lui parler comme ça.', a: ['aurais'], w: 'Reproche négatif : tu n’aurais pas dû.' },
+        { k: 'g', s: 'Si seulement j’___ (savoir) !', a: ['avais su'], w: 'Si seulement + plus-que-parfait.' },
+        { k: 'g', s: 'Si j’avais mis mon manteau, je n’___ (avoir) pas froid maintenant.', a: ['aurais'], w: 'Conséquence actuelle → conditionnel présent.' },
+        { k: 'g', s: 'Si tu étais venu à la fête, tu ___ (s’amuser).', a: ['te serais amusé', 'te serais amusée'], w: 'Conséquence passée → conditionnel passé ; verbe pronominal → être.' },
+        { k: 'g', s: 'Il ___ (falloir) partir plus tôt pour éviter les bouchons.', a: ['aurait fallu'], w: 'Regret : il aurait fallu.' },
+        { k: 'g', s: 'Elle regrette de ne pas ___ (aller) à la fête.', a: ['être allée'], w: 'Regretter de + infinitif passé ; aller → être allée.' },
+        { k: 'g', s: 'Ils ___ (devoir) réserver : le restaurant est complet.', a: ['auraient dû'], w: 'Regret ou reproche : ils auraient dû.' },
+        { k: 'g', s: 'On ___ (pouvoir) gagner si on avait mieux joué.', a: ['aurait pu'], w: 'Si + plus-que-parfait → conditionnel passé.' },
+        { k: 'q', s: 'Tu ___ me dire que tu venais !', o: ['aurais pu', 'pourrais', 'avais pu'], c: 0, w: 'Reproche sur le passé → conditionnel passé.' },
+        { k: 'q', s: 'Je ___ étudier davantage avant l’examen.', o: ['aurais dû', 'devrais avoir', 'avais dû'], c: 0, w: 'Regret → j’aurais dû + infinitif.' },
+        { k: 'q', s: 'Il ___ prendre un taxi pour arriver à l’heure.', o: ['aurait fallu', 'aurait fallut', 'aurais fallu'], c: 0, w: 'Il aurait fallu (sans t).' },
+        { k: 'q', s: 'Si seulement il ___ moins vite !', o: ['avait conduit', 'aurait conduit', 'conduirait'], c: 0, w: 'Si seulement + plus-que-parfait (regret).' },
+        { k: 'q', s: 'Quel dommage ! J’___ te voir avant ton départ.', o: ['aurais aimé', 'aimerais avoir', 'avais aimé'], c: 0, w: 'Regret → j’aurais aimé.' },
+        { k: 'q', s: 'Vous ___ nous prévenir de votre retard.', o: ['auriez dû', 'aurez dû', 'devez'], c: 0, w: 'Reproche → vous auriez dû.' },
+        { k: 'q', s: 'Regret ou reproche ? « Tu aurais pu ranger ta chambre ! »', o: ['un reproche', 'un regret', 'un conseil'], c: 0, w: 'On critique ce que l’autre n’a pas fait → reproche.' },
+        { k: 'q', s: 'Regret ou reproche ? « J’aurais dû accepter ce travail. »', o: ['un regret', 'un reproche', 'un ordre'], c: 0, w: 'On parle de soi → regret.' },
+        { k: 'q', s: 'Je regrette ___ ce message.', o: ['d’avoir envoyé', 'que j’ai envoyé', 'd’envoyé'], c: 0, w: 'Regretter de + infinitif passé.' },
+        { k: 'q', s: 'Si j’avais su, je ne ___ pas venu.', o: ['serais', 'aurais', 'suis'], c: 0, w: 'Venir → être ; conditionnel passé.' },
+        { k: 't', i: 'Exprime un regret avec « j’aurais dû ».', f: 'Je n’ai pas réservé.', a: ['J’aurais dû réserver.'], w: 'J’aurais dû + infinitif.' },
+        { k: 't', i: 'Fais un reproche avec « tu aurais pu ».', f: 'Tu ne m’as pas appelé.', a: ['Tu aurais pu m’appeler !', 'Tu aurais pu m’appeler.'], w: 'Tu aurais pu + infinitif.' },
+        { k: 't', i: 'Exprime un regret avec « si seulement ».', f: 'Je ne suis pas parti plus tôt.', a: ['Si seulement j’étais parti plus tôt !', 'Si seulement j’étais parti plus tôt.'], w: 'Si seulement + plus-que-parfait.' },
+        { k: 't', i: 'Fais un reproche avec « vous n’auriez pas dû ».', f: 'Vous avez crié.', a: ['Vous n’auriez pas dû crier !', 'Vous n’auriez pas dû crier.'], w: 'Vous n’auriez pas dû + infinitif.' },
+        { k: 't', i: 'Exprime un regret avec « il aurait fallu ».', f: 'Nous n’avons pas pris de parapluie.', a: ['Il aurait fallu prendre un parapluie.'], w: 'Il aurait fallu + infinitif.' },
+        { k: 't', i: 'Exprime un regret avec « je regrette de ».', f: 'Je n’ai pas étudié.', a: ['Je regrette de ne pas avoir étudié.', 'Je regrette de n’avoir pas étudié.'], w: 'Regretter de + infinitif passé.' },
+        { k: 't', i: 'Exprime un regret avec « j’aurais aimé ».', f: 'Je n’ai pas visité Rome.', a: ['J’aurais aimé visiter Rome.'], w: 'J’aurais aimé + infinitif.' }
+      ]
     }
   ]
 };
@@ -5361,11 +5501,12 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     1: { name: 'Type 1 · réel', rule: 'si + présent → futur simple (ou présent / impératif)', ex: 'Si tu viens, on ira au cinéma.' },
     2: { name: 'Type 2 · peu probable ou irréel', rule: 'si + imparfait → conditionnel présent', ex: 'Si j’avais le temps, je viendrais.' },
     3: { name: 'Type 3 · irréel dans le passé', rule: 'si + plus-que-parfait → conditionnel passé', ex: 'Si j’avais su, je serais venu.' },
+    4: { name: 'Mixte · passé → présent', rule: 'si + plus-que-parfait → conditionnel présent (conséquence aujourd’hui)', ex: 'Si j’avais dormi, je ne serais pas fatigué maintenant.' },
   };
   $('#hp-types').replaceChildren(...Object.entries(HT).map(([k, x]) => h('div', { class: 'card card-pad htype', 'data-k': k }, h('b', {}, x.name), h('p', {}, x.rule), h('p', { class: 'note' }, x.ex))),
     h('p', { class: 'note', style: 'grid-column:1/-1;margin:0' }, 'Règle d’or : jamais de futur ni de conditionnel après « si ». Plus-que-parfait = avoir / être à l’imparfait + participe ; conditionnel passé = avoir / être au conditionnel + participe.'));
-  const HP = { kinds: new Set(['1', '2', '3']), order: [], cur: null, state: 'ask', done: 0, right: 0 };
-  ['1', '2', '3'].forEach(k => $('#hp-filter').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: () => { if (HP.kinds.has(k)) { if (HP.kinds.size > 1) HP.kinds.delete(k); } else HP.kinds.add(k); document.querySelectorAll('#hp-filter button').forEach(b => b.setAttribute('aria-pressed', String(HP.kinds.has(b.dataset.k)))); HP.order = []; nextHip(); } }, HT[k].name)));
+  const HP = { kinds: new Set(['1', '2', '3', '4']), order: [], cur: null, state: 'ask', done: 0, right: 0 };
+  ['1', '2', '3', '4'].forEach(k => $('#hp-filter').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: () => { if (HP.kinds.has(k)) { if (HP.kinds.size > 1) HP.kinds.delete(k); } else HP.kinds.add(k); document.querySelectorAll('#hp-filter button').forEach(b => b.setAttribute('aria-pressed', String(HP.kinds.has(b.dataset.k)))); HP.order = []; nextHip(); } }, HT[k].name)));
   function hipNodes(it, mk) {
     const parts = it.s.split(/(\[[^\]]+\])/); let n = 0;
     return h('p', { class: 'sentence' }, parts.map(seg => { const m = seg.match(/^\[([^\]]+)\]$/); if (!m) return seg; const i = n++; return [mk(i, it.a[i]), ' ', h('span', { class: 'inf' }, '(' + m[1] + ')')]; }));
