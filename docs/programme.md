@@ -58,11 +58,11 @@ Léxico del libro en general: la ville, les espaces verts, le logement, les norm
 Comparado el temario del blog con los temas de la web (Pronoms 10, Connecteurs 7, La phrase 7, Exprimer une idée 4, Révision A1-A2 12; vocabulario 19 temas).
 
 **Falta — está en el libro y/o en el blog:**
-1. **Discours indirect au présent et au passé** (Inspire U7): concordancia de tiempos (*il a dit qu’il viendrait*), *demain → le lendemain*, verbos introductores, preguntas indirectas (*il m’a demandé si / où / ce que*). No está en el blog.
+1. ✅ (10/12, « Le discours indirect », La phrase) **Discours indirect au présent et au passé** (Inspire U7): concordancia de tiempos (*il a dit qu’il viendrait*), *demain → le lendemain*, verbos introductores, preguntas indirectas (*il m’a demandé si / où / ce que*). No está en el blog.
 2. **Participe présent vs gérondif** (Inspire U5 y U7; blog): *la fille parlant cinq langues* / *en parlant*.
-3. **Indéfinis B1** (Inspire U8): certains, quelques-uns, chacun, plusieurs, aucun, n’importe qui / quoi / où, d’autres, la plupart. En la web solo está la revisión A1-A2 (tout, chaque, quelqu’un…). No está en el blog.
+3. ✅ (10/12, « Les indéfinis B1 », Pronoms) **Indéfinis B1** (Inspire U8): certains, quelques-uns, chacun, plusieurs, aucun, n’importe qui / quoi / où, d’autres, la plupart. En la web solo está la revisión A1-A2 (tout, chaque, quelqu’un…). No está en el blog.
 4. **Regret et reproche — conditionnel passé** (Inspire U8; blog): *j’aurais dû, il aurait fallu, j’aurais aimé, tu aurais pu, si seulement j’avais…*
-5. **Antériorité, simultanéité, postériorité** (Inspire U9): *avant de / avant que, après + infinitif passé, après que, dès que, une fois que, pendant que, au moment où, en attendant que* + futur antérieur y plus-que-parfait. En la web solo hay « La chronologie d’un récit ». No está en el blog.
+5. ✅ (10/12, « Antériorité, simultanéité, postériorité », Connecteurs) **Antériorité, simultanéité, postériorité** (Inspire U9): *avant de / avant que, après + infinitif passé, après que, dès que, une fois que, pendant que, au moment où, en attendant que* + futur antérieur y plus-que-parfait. En la web solo hay « La chronologie d’un récit ». No está en el blog.
 6. **Hypothèse mixte** (blog): si + plus-que-parfait → conditionnel présent.
 7. **Le plus-que-parfait como tema de gramática** (Inspire U5; blog 27/10): ahora solo está como tiempo del conjugador y en frases; falta ficha (formación, *pc vs pqp*, marcadores).
 8. **Révision A1-A2 : les adverbes de temps** (blog).
