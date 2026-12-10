@@ -34,7 +34,7 @@ Projet: podcast avec l'IA (« Podcast + IA »), présentations les 24 et 26/11/2
 - Grammaire (1200 ejercicios, mínimo 30 por tema): Pronoms (10 temas, con doubles pronoms y relatifs composés), Connecteurs (7, con but y chronologie), La phrase (7, con accord du participe passé; négation con ne… que; passive ampliada), Exprimer une idée (4, con subjonctif ou indicatif).
 - B1 pendiente (propuesto al usuario): discours indirect (ficha), nominalisation, indéfinis certains / quelques-uns / chacun, « Et si… ? », argumenter / donner son opinion, lettre et courriel formel / informel.
 - Révision A1-A2 (12 temas), revisada con el inventario DELF A1/A2 (digischool) y el de la Maison des Langues de Ginebra: articles, féminin des noms y des adjectifs, pluriel, nombres, c’est / il est / il y a, prépositions de lieu, heure-date-fréquence, quantité et intensité, indéfinis (tout, chaque…), verbes + prépositions, exclamation.
-- Vocabulaire: 19 temas, 344 palabras con traducción y un texto con huecos por tema.
+- Vocabulaire: 25 temas, 458 palabras con traducción y un texto con huecos por tema (10/12/2026).
 - Pendiente: Programme por fechas (más adelante).
 
 ## Libro de texto: Inspire 3 (B1, Hachette, versión España)
@@ -64,10 +64,10 @@ Comparado el temario del blog con los temas de la web (Pronoms 10, Connecteurs 7
 4. ✅ (10/12, « Exprimer un regret ou un reproche », Exprimer une idée) **Regret et reproche — conditionnel passé** (Inspire U8; blog): *j’aurais dû, il aurait fallu, j’aurais aimé, tu aurais pu, si seulement j’avais…*
 5. ✅ (10/12, « Antériorité, simultanéité, postériorité », Connecteurs) **Antériorité, simultanéité, postériorité** (Inspire U9): *avant de / avant que, après + infinitif passé, après que, dès que, une fois que, pendant que, au moment où, en attendant que* + futur antérieur y plus-que-parfait. En la web solo hay « La chronologie d’un récit ». No está en el blog.
 6. ✅ (10/12, tipo « Mixte » en Hypothèses avec si, 10 frases) **Hypothèse mixte** (blog): si + plus-que-parfait → conditionnel présent.
-7. **Le plus-que-parfait como tema de gramática** (Inspire U5; blog 27/10): ahora solo está como tiempo del conjugador y en frases; falta ficha (formación, *pc vs pqp*, marcadores).
-8. **Révision A1-A2 : les adverbes de temps** (blog).
-9. **Vocabulario nuevo**: le logement (blog + Inspire U5: loyer, colocation, DPE, rénovation), les médias et le journalisme (Inspire U7), le climat et la politique (Inspire U8), la santé et le handicap (Inspire), les réseaux sociaux (Inspire U3), l’art et les musées / art urbain (Inspire U6), les mathématiques (blog).
-10. **Comunicación**: exprimer son accord / désaccord, donner son point de vue, nuancer un avis, argumenter (Inspire U1, U2, U6, U8) — no está en el blog.
+7. ✅ (10/12, « Le plus-que-parfait », La phrase) **Le plus-que-parfait como tema de gramática** (Inspire U5; blog 27/10): ahora solo está como tiempo del conjugador y en frases; falta ficha (formación, *pc vs pqp*, marcadores).
+8. ✅ (10/12, « Les adverbes de temps », Révision A1-A2) **Révision A1-A2 : les adverbes de temps** (blog).
+9. ✅ (10/12, 6 temas: Le logement, La presse et le journalisme, Le climat et la politique, Internet et les réseaux sociaux, Les musées et l’art urbain, Les mathématiques; cada uno con texto con huecos) **Vocabulario nuevo**: le logement (blog + Inspire U5: loyer, colocation, DPE, rénovation), les médias et le journalisme (Inspire U7), le climat et la politique (Inspire U8), la santé et le handicap (Inspire), les réseaux sociaux (Inspire U3), l’art et les musées / art urbain (Inspire U6), les mathématiques (blog).
+10. ✅ (10/12, « Donner son opinion, être d’accord ou pas », Exprimer une idée) **Comunicación**: exprimer son accord / désaccord, donner son point de vue, nuancer un avis, argumenter (Inspire U1, U2, U6, U8) — no está en el blog.
 11. **Techniques pour… / production écrite DELF**: article, lettre et courriel formel / informel, récit de voyage.
 
 **Propuesto antes (B1, no visto aún):** nominalisation; « Et si… ? » para proponer.
