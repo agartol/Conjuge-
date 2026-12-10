@@ -155,7 +155,7 @@ const BANK = {
 
     // ---------- Impératif ----------
     { id: 'f55', s: '[finir] ton assiette, s’il te plaît ! (tu)', t: 'impe', a: ['finis'], w: 'Impératif = présent sans pronom sujet.', alt: ['pres', 'subj', 'fut'] },
-    { id: 'f56', s: 'Ne [avoir] pas peur, ce n’est qu’un petit chien ! (tu)', t: 'impe', a: ['aie'], w: 'Avoir a un impératif irrégulier : aie, ayons, ayez.', alt: null },
+    { id: 'f56', s: 'N’[avoir] pas peur, ce n’est qu’un petit chien ! (tu)', t: 'impe', a: ['aie'], w: 'Avoir a un impératif irrégulier : aie, ayons, ayez.', alt: null },
     { id: 'f57', s: '[se lever], il est déjà huit heures ! (tu)', t: 'impe', a: ['lève-toi'], w: 'Impératif affirmatif : le pronom se place après, avec un trait d’union, et te → toi.', alt: ['pres', 'subj', 'fut'] },
     { id: 'f58', s: '[être] sages, les enfants ! (vous)', t: 'impe', a: ['soyez'], w: 'Être a un impératif irrégulier : sois, soyons, soyez.', alt: ['pres', 'subj', 'fut'] },
     { id: 'f59', s: '[parler] moins fort, le bébé dort ! (tu)', t: 'impe', a: ['parle'], w: 'Les verbes en -er perdent le -s à la 2e personne (tu).', alt: ['pres', 'subj', 'cond'] },
@@ -250,7 +250,7 @@ const BANK = {
     { id: 't21', s: '___-y tout de suite !', o: ['Vas', 'Va'], a: 0, w: 'Le -s de l’impératif revient devant y / en : vas-y.' },
     { id: 't22', s: 'Si tu ___, on ira au cinéma.', o: ['viens', 'viendras'], a: 0, w: 'Pas de futur non plus après si : si + présent → futur.' },
     { id: 't23', s: 'L’IA ne pouvait pas écrire ___ textes.', o: ['de', 'des'], a: 0, w: 'À la forme négative, des → de.' },
-    { id: 't24', s: 'Je l’ai vu ___ du bureau.', o: ['en sortant', 'sortant'], a: 0, w: 'Gérondif = en + participe présent. Et son sujet est celui du verbe principal : c’est moi qui sortais.' },
+    { id: 't24', s: 'J’ai perdu mes clés ___ du bureau.', o: ['en sortant', 'sortant'], a: 0, w: 'Gérondif = en + participe présent, avec le même sujet que le verbe principal : c’est moi qui sortais et qui ai perdu mes clés.' },
     { id: 't25', s: 'Il ___ depuis une heure.', o: ['pleut', 'a plu'], a: 0, w: 'Depuis + présent : il pleut encore.' },
     { id: 't26', s: 'Quand j’___ le temps, je t’appellerai.', o: ['aurai', 'ai', 'aie'], a: 0, w: 'Quand + futur pour parler de l’avenir.' },
     { id: 't27', s: 'Il est possible qu’elle ___ en retard.', o: ['soit', 'est', 'sera'], a: 0, w: 'Il est possible que + subjonctif.' },
