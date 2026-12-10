@@ -11,7 +11,7 @@ Se publica con GitHub Pages desde la rama `main`: https://agartol.github.io/Conj
 - `index.html` — la web publicada. **No se edita a mano**: se genera con `./build.sh`.
 - `src/app.template.html` — HTML, CSS y JS de la aplicación, con los marcadores `/*__ENGINE__*/`, `/*__BANK__*/`, `/*__BANK2__*/`.
 - `src/engine.js` — motor de conjugación (tiempos, auxiliares, concordancia, pronombres reflexivos, género m./f. con `cell(inf, t, p, g)`).
-- `src/verbs-data.js` — datos de los 158 verbos (generados con `src/gen.js` a partir de las librerías `french-verbs` y `french-verbs-lefff`).
+- `src/verbs-data.js` — datos de los 354 verbos (generados con `src/gen.js` a partir de las librerías `french-verbs` y `french-verbs-lefff`).
 - `src/bank.js`, `src/bank2.js` — bancos de ejercicios (frases, trampas, reglas, textos con huecos, transformaciones, hipótesis, consignas).
 - `src/bank3.js` — **Grammaire**: grupos (`pronoms`, `connecteurs`, `phrase`, `idees`, `revision`) y temas, cada uno con ficha (`tip`, `fiche`, `exc` — excepciones y trampas, se muestran en un recuadro debajo de la ficha: `[título, explicación, ejemplos correctos, formas incorrectas]` —, `note`, `links`) y ejercicios (`g` huecos, `q` opciones, `t` transformación). Cada tema debe tener al menos 30 ejercicios. Para añadir un tema nuevo basta con añadir un objeto aquí; para un grupo nuevo, añadirlo a `groups`, a la navegación (`data-view`) y a `VIEWS` en la plantilla. Los ejercicios son originales: no copiar los de las webs que enlaza la profesora.
 - `src/lexique.js` — traducciones al español: `verbes` (tarjetas) y `themes` (sección Vocabulaire: `[francés, español, género]`).

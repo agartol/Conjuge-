@@ -26,7 +26,7 @@ async function day(b, iso, store, wrong) {
   await ctx.close(); return { P, raw, errs, plan };
 }
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--headless=new'], headless: false });
   // Jour 1 : tout raté
   const d1 = await day(b, '2026-12-01T10:00:00');
   const k1 = Object.keys(d1.P.ds); console.log('jour 1 :', k1.length, 'exercices, ratés :', k1.filter(k => !d1.P.ds[k][1]).length, 'erreurs JS', d1.errs);

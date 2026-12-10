@@ -10,7 +10,7 @@ const cases = [
   ['deux trous séparés', { '2026-12-03': 25, '2026-12-05': 25, '2026-12-06': 25, '2026-12-08': 25, '2026-12-10': 25 }, 5, 'sauve'],
 ];
 (async () => {
-  const b = await chromium.launch(); let fails = 0;
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--headless=new'], headless: false }); let fails = 0;
   for (const [name, days, want, kind] of cases) {
     const ctx = await b.newContext(); await ctx.addInitScript(fake('2026-12-10T12:00:00'));
     await ctx.addInitScript(d => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', 1); localStorage.setItem('atelier-conj-v1', JSON.stringify({ days: d, goal: 20 })); } }, days);
