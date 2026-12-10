@@ -34,7 +34,7 @@ Projet: podcast avec l'IA (« Podcast + IA »), présentations les 24 et 26/11/2
 - Grammaire (1200 ejercicios, mínimo 30 por tema): Pronoms (10 temas, con doubles pronoms y relatifs composés), Connecteurs (7, con but y chronologie), La phrase (7, con accord du participe passé; négation con ne… que; passive ampliada), Exprimer une idée (4, con subjonctif ou indicatif).
 - B1 pendiente (propuesto al usuario): discours indirect (ficha), nominalisation, indéfinis certains / quelques-uns / chacun, « Et si… ? », argumenter / donner son opinion, lettre et courriel formel / informel.
 - Révision A1-A2 (12 temas), revisada con el inventario DELF A1/A2 (digischool) y el de la Maison des Langues de Ginebra: articles, féminin des noms y des adjectifs, pluriel, nombres, c’est / il est / il y a, prépositions de lieu, heure-date-fréquence, quantité et intensité, indéfinis (tout, chaque…), verbes + prépositions, exclamation.
-- Vocabulaire: 25 temas, 458 palabras con traducción y un texto con huecos por tema (10/12/2026).
+- Vocabulaire: 27 temas, 499 palabras con traducción y un texto con huecos por tema (10/12/2026).
 - Pendiente: Programme por fechas (más adelante).
 
 ## Libro de texto: Inspire 3 (B1, Hachette, versión España)
@@ -70,8 +70,8 @@ Comparado el temario del blog con los temas de la web (Pronoms 10, Connecteurs 7
 10. ✅ (10/12, « Donner son opinion, être d’accord ou pas », Exprimer une idée) **Comunicación**: exprimer son accord / désaccord, donner son point de vue, nuancer un avis, argumenter (Inspire U1, U2, U6, U8) — no está en el blog.
 11. **Techniques pour… / production écrite DELF**: article, lettre et courriel formel / informel, récit de voyage.
 
-**Propuesto antes (B1, no visto aún):** nominalisation; « Et si… ? » para proponer.
+**Propuesto antes (B1, no visto aún):** ✅ (10/12, « La nominalisation », La phrase) nominalisation; « Et si… ? » para proponer.
 
-**Otras mejoras pendientes:** recuadro « Exceptions et pièges » en el resto de temas; más trampas, transformaciones e hipótesis; práctica con formato DELF (compréhension écrite / orale, production écrite); pronominales con COD (*se brosser les dents*); sincronizar el progreso de la web entre dispositivos; instalar la web como app; página Programme por fechas.
+**Otras mejoras pendientes:** ✅ recuadro « Exceptions et pièges » en el resto de temas; ✅ (10/12) más trampas (72), transformaciones (74) e hipótesis (56); ✅ (10/12, « Les verbes pronominaux et l’accord », La phrase) pronominales con COD; ✅ (10/12) vocabulario « Le handicap et la santé mentale » y « La cuisine et l’aménagement intérieur »; práctica con formato DELF (compréhension écrite / orale, production écrite); sincronizar el progreso de la web entre dispositivos; instalar la web como app; página Programme por fechas.
 
 **Sin revisar todavía:** los posts del blog entre el 05/11 y el último (la portada solo muestra la entrada más reciente).
