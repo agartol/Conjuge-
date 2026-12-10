@@ -37,24 +37,40 @@ Projet: podcast avec l'IA (« Podcast + IA »), présentations les 24 et 26/11/2
 - Vocabulaire: 19 temas, 344 palabras con traducción y un texto con huecos por tema.
 - Pendiente: Programme por fechas (más adelante).
 
+## Libro de texto: Inspire 3 (B1, Hachette, versión España)
+9 unidades de 4 lecciones. Contenidos por unidad (fuente: programa de la Alliance française de San Francisco, que sigue el libro; el índice oficial de Hachette/Hueber no se puede descargar desde aquí).
+
+| Unidad | Título | Gramática | Léxico / comunicación |
+|---|---|---|---|
+| 1 | Être différents et vivre ensemble, c’est possible ? | pronoms relatifs · comparatif et superlatif · passé récent · conditionnel · cause et conséquence | parler de soi, comprendre les autres, différences culturelles ; rapport au temps, conseils |
+| 2 | Peut-on combattre les inégalités ? | accord du participe passé · formation et place des adverbes · mise en relief · opposition | engagement, inégalités, donner son avis ; accord / désaccord ; présenter un projet ; règles d’un jeu |
+| 3 | Peut-on tout faire en ligne ? | obligation · hypothèse · souhait · subjonctif · pronoms toniques · COD / COI | services en ligne, recommandations, expliquer un problème |
+| 4 | Profitons-nous de notre temps libre ? | conditionnel (rappel) · pronom on · interrogation | loisirs, sondage, raconter une histoire |
+| 5 | Comment améliorer son cadre de vie ? | gérondif · plus-que-parfait · accord du participe passé avec avoir | la ville en détail, visite guidée, rénovations, logement |
+| 6 | L’art peut-il changer notre quotidien ? | voix passive · place des adjectifs | parler d’une œuvre, nuancer un avis, rôle de l’art (musées, art urbain) |
+| 7 | Sommes-nous tous journalistes ? | **participe présent** · **discours indirect au présent et au passé** | métiers, médias, transmettre une information, animer un débat |
+| 8 | Quelle place réserver au vivant ? | **pronoms et adjectifs indéfinis** · **regret et reproche** · doubles pronoms | changement climatique, prendre position, politique, désaccord |
+| 9 | Pourquoi voyage-t-on ? | **antériorité, simultanéité, postériorité** · **temps antérieurs** · pronoms relatifs composés | raconter au passé, prévisions, voyage, texte poétique, sentiments |
+
+Léxico del libro en general: la ville, les espaces verts, le logement, les normes · les relations et le caractère · le monde du travail, les droits · l’engagement, l’activisme, la solidarité · la santé, le handicap, l’état psychologique · les nouvelles technologies, les réseaux sociaux, la science · les loisirs · les musées, l’architecture, les arts plastiques, l’art urbain · les moyens de communication, les médias · l’écologie, le climat · le voyage.
+
 ## Lo que falta en la web (revisión del 10/12/2026)
 Comparado el temario del blog con los temas de la web (Pronoms 10, Connecteurs 7, La phrase 7, Exprimer une idée 4, Révision A1-A2 12; vocabulario 19 temas).
 
-**Falta (visto en clase):**
-1. **Participe présent vs gérondif** — la web tiene el gérondif como tiempo del conjugador, pero no un tema de gramática que distinga *la fille parlant cinq langues* (participe présent, = qui parle) de *en parlant* (gérondif, simultaneidad / manera / causa / condición).
-2. **Le conditionnel passé : regret et reproche** — hay algunas frases sueltas (*tu aurais dû*), pero no un tema con ficha: j’aurais dû / il aurait fallu / j’aurais aimé (regret), tu aurais pu / tu aurais dû (reproche).
-3. **Hypothèse mixte : si + plus-que-parfait → conditionnel présent** (conséquence dans le présent : *Si nous avions mangé moins, nous ne serions pas malades maintenant*). La sección « Hypothèses avec si » solo tiene los tipos 1, 2 y 3.
-4. **Révision A1-A2 : les adverbes de temps** (hier, aujourd’hui, demain, avant-hier, la veille, le lendemain, déjà, encore, toujours, jamais, bientôt, tout de suite, tôt / tard, d’abord, ensuite, enfin…). Solo hay « L’heure, la date et la fréquence » y « Les marqueurs temporels » (connecteurs).
-5. **Vocabulaire : les mathématiques** (opérations : plus, moins, fois, divisé par, égale ; symboles, fractions, pourcentages, puissances, racine carrée).
-6. **Vocabulaire : le logement** (crise du logement, loyer, colocation, propriétaire / locataire, bail, charges, DPE, isolation, passoire thermique, rénovation énergétique…).
+**Falta — está en el libro y/o en el blog:**
+1. **Discours indirect au présent et au passé** (Inspire U7): concordancia de tiempos (*il a dit qu’il viendrait*), *demain → le lendemain*, verbos introductores, preguntas indirectas (*il m’a demandé si / où / ce que*). No está en el blog.
+2. **Participe présent vs gérondif** (Inspire U5 y U7; blog): *la fille parlant cinq langues* / *en parlant*.
+3. **Indéfinis B1** (Inspire U8): certains, quelques-uns, chacun, plusieurs, aucun, n’importe qui / quoi / où, d’autres, la plupart. En la web solo está la revisión A1-A2 (tout, chaque, quelqu’un…). No está en el blog.
+4. **Regret et reproche — conditionnel passé** (Inspire U8; blog): *j’aurais dû, il aurait fallu, j’aurais aimé, tu aurais pu, si seulement j’avais…*
+5. **Antériorité, simultanéité, postériorité** (Inspire U9): *avant de / avant que, après + infinitif passé, après que, dès que, une fois que, pendant que, au moment où, en attendant que* + futur antérieur y plus-que-parfait. En la web solo hay « La chronologie d’un récit ». No está en el blog.
+6. **Hypothèse mixte** (blog): si + plus-que-parfait → conditionnel présent.
+7. **Le plus-que-parfait como tema de gramática** (Inspire U5; blog 27/10): ahora solo está como tiempo del conjugador y en frases; falta ficha (formación, *pc vs pqp*, marcadores).
+8. **Révision A1-A2 : les adverbes de temps** (blog).
+9. **Vocabulario nuevo**: le logement (blog + Inspire U5: loyer, colocation, DPE, rénovation), les médias et le journalisme (Inspire U7), le climat et la politique (Inspire U8), la santé et le handicap (Inspire), les réseaux sociaux (Inspire U3), l’art et les musées / art urbain (Inspire U6), les mathématiques (blog).
+10. **Comunicación**: exprimer son accord / désaccord, donner son point de vue, nuancer un avis, argumenter (Inspire U1, U2, U6, U8) — no está en el blog.
+11. **Techniques pour… / production écrite DELF**: article, lettre et courriel formel / informel, récit de voyage.
 
-**Falta (B1, propuesto antes, no visto aún en el blog):**
-7. Discours indirect (ficha y concordancia de tiempos: *il a dit qu’il viendrait*).
-8. Nominalisation (*arriver → l’arrivée*, *décider → la décision*).
-9. Indéfinis B1 : certains, quelques-uns, chacun, plusieurs, aucun, n’importe qui / quoi.
-10. Suggérer avec « Et si… ? » (*Et si on allait au cinéma ?* + imparfait).
-11. Argumenter / donner son opinion (à mon avis, selon moi, je trouve que, d’une part… d’autre part, en conclusion…).
-12. Lettre et courriel formel / informel (fórmulas de saludo y despedida).
+**Propuesto antes (B1, no visto aún):** nominalisation; « Et si… ? » para proponer.
 
 **Otras mejoras pendientes:** recuadro « Exceptions et pièges » en el resto de temas; más trampas, transformaciones e hipótesis; práctica con formato DELF (compréhension écrite / orale, production écrite); pronominales con COD (*se brosser les dents*); sincronizar el progreso de la web entre dispositivos; instalar la web como app; página Programme por fechas.
 
