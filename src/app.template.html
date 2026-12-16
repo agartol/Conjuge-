@@ -1340,11 +1340,44 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
   $('#k-go').onclick = kGo;
   $('#k-skip').onclick = () => { K.last = K.cur && key(...K.cur); nextCard(); };
 
+  /* ---------- Séries (Phrases, Quel temps ?, Pièges, Transformations, Hypothèses) ---------- */
+  // Une série = SER_N exercices (ou tous s’il y en a moins), puis une carte « Série terminée ! ».
+  const SER_N = 20;
+  function serNext(Q, makeOrder, onEnd) {
+    if (!Q.order.length && Q.series) { onEnd(); return null; }
+    if (!Q.order.length) {
+      // D’abord ce qui n’est pas encore sorti pendant cette visite ; quand tout est sorti, on recommence.
+      const all = makeOrder(), past = Q.past || (Q.past = new Set());
+      if (all.every(id => past.has(id))) past.clear();
+      Q.order = all.filter(id => !past.has(id)).concat(all.filter(id => past.has(id))).slice(0, SER_N);
+    }
+    if (!Q.series) Q.series = { total: Q.order.length, done: 0, right: 0, wrong: [] };
+    Q.state = 'ask'; const id = Q.order.shift(); (Q.past || (Q.past = new Set())).add(id); return id;
+  }
+  function serRec(Q, ok, id) { const S = Q.series; if (!S) return; S.done++; if (ok) S.right++; else S.wrong.push(id); }
+  function serFix(Q, id) { const S = Q.series; if (!S) return; S.right++; S.wrong = S.wrong.filter(x => x !== id); }
+  const serStat = Q => Q.series ? h('span', {}, 'Série : ', h('b', {}, `${Q.state === 'end' ? Q.series.total : Q.series.total - Q.order.length} / ${Q.series.total}`)) : '';
+  function serEnd(Q, o) {
+    const S = Q.series, skipped = S.total - S.done, perfect = S.done === S.total && S.right === S.total, u = o.unit;
+    Q.state = 'end'; o.hide.forEach(id => { $(id).hidden = true; });
+    const restart = ids => { Q.order = ids || []; Q.series = ids ? { total: ids.length, done: 0, right: 0, wrong: [] } : null; o.next(); };
+    const card = $(o.card);
+    card.replaceChildren(
+      h('p', { class: 'vo-word', style: 'margin:0' }, perfect ? 'Série terminée : sans faute !' : 'Série terminée !'),
+      h('p', { class: 'intro', style: 'margin:0' }, `Tu as fait ${S.done} ${u}${S.done > 1 ? 's' : ''} sur ${S.total}`, skipped ? ` (${skipped} passé${skipped > 1 ? 's' : ''})` : '', ' : ', h('b', {}, `${S.right} bonne${S.right > 1 ? 's' : ''} réponse${S.right > 1 ? 's' : ''}`), '.'),
+      h('div', { class: 'actions' },
+        S.wrong.length ? h('button', { class: 'btn primary', type: 'button', onclick: () => restart(shuffle(S.wrong.slice())) }, `Refaire mes erreurs (${S.wrong.length})`) : '',
+        h('button', { class: S.wrong.length ? 'btn' : 'btn primary', type: 'button', onclick: () => restart(null) }, 'Nouvelle série')));
+    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+    if (perfect) santa();
+    o.stats();
+  }
+
   /* ---------- 3 · Frases ---------- */
-  const F = { tenses: new Set(E.TENSES.map(t => t.id)), cur: null, state: 'ask', order: [], done: 0, right: 0 };
+  const F = { tenses: new Set(E.TENSES.map(t => t.id)), cur: null, state: 'ask', order: [], done: 0, right: 0, series: null };
   const fT = $('#f-tenses');
   E.TENSES.forEach(t => fT.append(h('button', { type: 'button', class: 'chip tense', style: tvars(t.id), 'data-t': t.id, 'aria-pressed': 'true',
-    onclick: () => { if (F.tenses.has(t.id)) { if (F.tenses.size > 1) F.tenses.delete(t.id); } else F.tenses.add(t.id); fT.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(F.tenses.has(x.dataset.t)))); F.order = []; nextFrase(); } }, t.name)));
+    onclick: () => { if (F.tenses.has(t.id)) { if (F.tenses.size > 1) F.tenses.delete(t.id); } else F.tenses.add(t.id); fT.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(F.tenses.has(x.dataset.t)))); F.order = []; F.series = null; nextFrase(); } }, t.name)));
   function sentenceNodes(item, inner) {
     const m = item.s.match(/^(.*?)\[([^\]]+)\](.*)$/);
     const before = m[1], inf = m[2], after = m[3];
@@ -1353,11 +1386,12 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
   const allFrases = () => B.frases.concat(P.gen || []);
   function nextFrase() {
     const items = allFrases().filter(f => F.tenses.has(f.t));
-    if (!F.order.length) {
-      // primero las que menos aciertas
-      F.order = shuffle(items).sort((a, b) => { const sa = P.seen[a.id] || [0, 0], sb = P.seen[b.id] || [0, 0]; return (sa[1] ? sa[0] / sa[1] : -1) - (sb[1] ? sb[0] / sb[1] : -1); }).map(f => f.id);
-    }
-    const id = F.order.shift(); F.cur = allFrases().find(f => f.id === id) || pick(items); F.state = 'ask';
+    // primero las que menos aciertas
+    const id = serNext(F, () => shuffle(items).sort((a, b) => { const sa = P.seen[a.id] || [0, 0], sb = P.seen[b.id] || [0, 0]; return (sa[1] ? sa[0] / sa[1] : -1) - (sb[1] ? sb[0] / sb[1] : -1); }).map(f => f.id),
+      () => serEnd(F, { card: '#f-card', hide: ['#f-go', '#f-skip'], unit: 'phrase', next: nextFrase, stats: fStats }));
+    if (id === null) return;
+    $('#f-go').hidden = false; $('#f-skip').hidden = false;
+    F.cur = allFrases().find(f => f.id === id) || pick(items);
     const it = F.cur, card = $('#f-card'); card.dataset.id = it.id;
     setTense($('#f-sheet'), it.t);
     const inp = ansInput({ id: 'f-in', 'aria-label': 'Forme de ' + it.s.match(/\[([^\]]+)\]/)[1], enterkeyhint: 'done', size: 14 });
@@ -1367,14 +1401,14 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
     $('#f-go').textContent = 'Vérifier';
     fStats(); inp.focus({ preventScroll: true });
   }
-  function fStats() { $('#f-stats').replaceChildren(h('span', {}, 'Phrases : ', h('b', {}, allFrases().filter(f => F.tenses.has(f.t)).length), (P.gen || []).length ? ` (${P.gen.length} de Claude)` : ''), h('span', {}, 'Cette séance : ', h('b', {}, `${F.right} / ${F.done}`))); }
+  function fStats() { $('#f-stats').replaceChildren(h('span', {}, 'Phrases : ', h('b', {}, allFrases().filter(f => F.tenses.has(f.t)).length), (P.gen || []).length ? ` (${P.gen.length} de Claude)` : ''), h('span', {}, 'Cette séance : ', h('b', {}, `${F.right} / ${F.done}`)), serStat(F)); }
   function fGo() {
     if (F.state === 'shown') { nextFrase(); return; }
     const it = F.cur, inp = $('#f-in'), v = judge(inp.value, it.a, null, it.t);
     if (v === 'empty') { inp.focus(); return; }
     const ok = v === 'ok', cls = ok ? 'ok' : (v === 'acc' || v === 'en') ? 'acc' : 'bad';
     bump(P.forms, it.t, ok); const s = P.seen[it.id] || (P.seen[it.id] = [0, 0]); s[1]++; if (ok) s[0]++; touch();
-    F.done++; if (ok) F.right++;
+    F.done++; if (ok) F.right++; serRec(F, ok, it.id);
     inp.className = 'ans ' + cls; inp.readOnly = true;
     if (!ok) logErr(inp.value, it.a, it.t);
     $('#f-card').append(h('div', { class: 'feedback ' + cls, role: 'status' }, h('b', {}, verdictText[v]), ok ? '' : [' → ', h('b', {}, it.a[0])], ' ', speakBtn(fillSentence(it.s, it.a[0])), h('span', { class: 'why' }, it.w), it.gen ? h('span', { class: 'note' }, ' Phrase générée par Claude.') : null));
@@ -1384,20 +1418,20 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
   $('#f-skip').onclick = () => nextFrase();
 
   /* ---------- 4 · ¿Qué tiempo? ---------- */
-  const TQ = { order: [], cur: null, done: 0, right: 0 };
+  const TQ = { order: [], cur: null, done: 0, right: 0, series: null, state: 'ask' };
   function nextTiempo() {
-    if (!TQ.order.length) TQ.order = shuffle(B.frases.filter(f => f.alt)).map(f => f.id);
-    const nid = TQ.order.shift(); const it = TQ.cur = B.frases.find(f => f.id === nid);
+    const nid = serNext(TQ, () => shuffle(B.frases.filter(f => f.alt)).map(f => f.id), () => serEnd(TQ, { card: '#t-card', hide: ['#t-next'], unit: 'phrase', next: nextTiempo, stats: tStats }));
+    if (nid === null) return; const it = TQ.cur = B.frases.find(f => f.id === nid);
     const blankEl = h('span', { class: 'blank', id: 't-blank' }, ' ');
     const opts = h('div', { class: 'opts' }, shuffle([it.t, ...it.alt]).map(t => h('button', { type: 'button', class: 'opt tense', style: tvars(t), 'data-t': t, onclick: () => answerTiempo(t) }, T[t].name)));
     $('#t-card').replaceChildren(sentenceNodes(it, blankEl), opts);
     $('#t-next').hidden = true;
     tStats();
   }
-  function tStats() { $('#t-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${TQ.right} / ${TQ.done}`))); }
+  function tStats() { $('#t-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${TQ.right} / ${TQ.done}`)), serStat(TQ)); }
   function answerTiempo(t) {
     const it = TQ.cur, ok = t === it.t;
-    bump(P.uso, it.t, ok); if (!ok) { logErr(T[t].name, [T[it.t].name], it.t, 'tiempo'); const ck = it.t + '>' + t; P.conf[ck] = (P.conf[ck] || 0) + 1; } touch(); TQ.done++; if (ok) TQ.right++;
+    bump(P.uso, it.t, ok); if (!ok) { logErr(T[t].name, [T[it.t].name], it.t, 'tiempo'); const ck = it.t + '>' + t; P.conf[ck] = (P.conf[ck] || 0) + 1; } touch(); TQ.done++; if (ok) TQ.right++; serRec(TQ, ok, it.id); TQ.state = 'shown';
     $('#t-card').querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.dataset.t === it.t) b.classList.add('right'); else if (b.dataset.t === t) b.classList.add('wrong'); });
     const bl = $('#t-blank'); bl.textContent = it.a[0]; bl.classList.add('filled');
     $('#t-card').append(h('div', { class: 'feedback ' + (ok ? 'ok' : 'bad'), role: 'status' }, h('b', {}, ok ? 'Correct : ' : 'C’était ' ), h('b', {}, T[it.t].name + '.'), h('span', { class: 'why' }, it.w)));
@@ -1406,20 +1440,20 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
   $('#t-next').onclick = nextTiempo;
 
   /* ---------- 5 · Trampas ---------- */
-  const RQ = { order: [], cur: null, done: 0, right: 0 };
+  const RQ = { order: [], cur: null, done: 0, right: 0, series: null, state: 'ask' };
   function nextTrampa() {
-    if (!RQ.order.length) RQ.order = shuffle(B.trampas).map(f => f.id);
-    const nid = RQ.order.shift(); const it = RQ.cur = B.trampas.find(f => f.id === nid);
+    const nid = serNext(RQ, () => shuffle(B.trampas).map(f => f.id), () => serEnd(RQ, { card: '#r-card', hide: ['#r-next'], unit: 'piège', next: nextTrampa, stats: rStats }));
+    if (nid === null) return; const it = RQ.cur = B.trampas.find(f => f.id === nid);
     const [a, b] = it.s.split('___');
     const blankEl = h('span', { class: 'blank', id: 'r-blank' }, ' ');
     const opts = h('div', { class: 'opts' }, shuffle(it.o.map((o, i) => [o, i])).map(([o, i]) => h('button', { type: 'button', class: 'opt', 'data-i': i, onclick: () => answerTrampa(i) }, o)));
     $('#r-card').replaceChildren(h('p', { class: 'sentence' }, a, blankEl, b), opts);
     $('#r-next').hidden = true; rStats();
   }
-  function rStats() { $('#r-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${RQ.right} / ${RQ.done}`)), h('span', {}, 'Pièges : ', h('b', {}, B.trampas.length))); }
+  function rStats() { $('#r-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${RQ.right} / ${RQ.done}`)), h('span', {}, 'Pièges : ', h('b', {}, B.trampas.length)), serStat(RQ)); }
   function answerTrampa(i) {
     const it = RQ.cur, ok = i === it.a;
-    bump(P, 'trap', ok); touch(); RQ.done++; if (ok) RQ.right++;
+    bump(P, 'trap', ok); touch(); RQ.done++; if (ok) RQ.right++; serRec(RQ, ok, it.id); RQ.state = 'shown';
     $('#r-card').querySelectorAll('.opt').forEach(b => { b.disabled = true; const j = +b.dataset.i; if (j === it.a) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
     const bl = $('#r-blank'); bl.textContent = it.o[it.a]; bl.classList.add('filled');
     $('#r-card').append(h('div', { class: 'feedback ' + (ok ? 'ok' : 'bad'), role: 'status' }, h('b', {}, ok ? 'Correct.' : 'Attention, c’est un piège.'), h('span', { class: 'why' }, it.w)));
@@ -1826,7 +1860,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
         .map((x, i) => ({ id: 'g' + Date.now().toString(36) + i, s: x.s.trim(), t: x.t, a: x.a.map(a => a.trim()), w: String(x.w || ''), alt: null, gen: 1 }));
       if (!ok.length) throw { code: 'invalid_json' };
       P.gen = ok.concat(P.gen || []).slice(0, 80); touch();
-      F.order = ok.filter(x => F.tenses.has(x.t)).map(x => x.id).concat(F.order);
+      F.order = ok.filter(x => F.tenses.has(x.t)).map(x => x.id).concat(F.order); F.series = null;
       note.textContent = `${ok.length} nouvelles phrases ajoutées : elles arrivent tout de suite.`;
       nextFrase();
     } catch (e) { note.textContent = claudeError(e); }
@@ -1951,26 +1985,28 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
 
   /* ---------- Transformar ---------- */
   const KINDS = { tiempo: 'Changer de temps', indirecto: 'Discours indirect', negacion: 'Négation', pronombre: 'Pronoms' };
-  const R2 = { kinds: new Set(Object.keys(KINDS)), order: [], cur: null, state: 'ask', done: 0, right: 0 };
-  Object.entries(KINDS).forEach(([k, name]) => $('#r2-kinds').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: e => { if (R2.kinds.has(k)) { if (R2.kinds.size > 1) R2.kinds.delete(k); } else R2.kinds.add(k); document.querySelectorAll('#r2-kinds button').forEach(b => b.setAttribute('aria-pressed', String(R2.kinds.has(b.dataset.k)))); R2.order = []; nextTr(); } }, name)));
+  const R2 = { kinds: new Set(Object.keys(KINDS)), order: [], cur: null, state: 'ask', done: 0, right: 0, series: null };
+  Object.entries(KINDS).forEach(([k, name]) => $('#r2-kinds').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: e => { if (R2.kinds.has(k)) { if (R2.kinds.size > 1) R2.kinds.delete(k); } else R2.kinds.add(k); document.querySelectorAll('#r2-kinds button').forEach(b => b.setAttribute('aria-pressed', String(R2.kinds.has(b.dataset.k)))); R2.order = []; R2.series = null; nextTr(); } }, name)));
   function nextTr() {
-    if (!R2.order.length) R2.order = shuffle(B2.transform.filter(x => R2.kinds.has(x.k))).map(x => x.id);
-    const nid = R2.order.shift(); const it = R2.cur = B2.transform.find(x => x.id === nid); R2.state = 'ask';
+    const nid = serNext(R2, () => shuffle(B2.transform.filter(x => R2.kinds.has(x.k))).map(x => x.id), () => serEnd(R2, { card: '#r2-card', hide: ['#r2-go', '#r2-skip'], unit: 'exercice', next: nextTr, stats: trStats }));
+    if (nid === null) return;
+    $('#r2-go').hidden = false; $('#r2-skip').hidden = false;
+    const it = R2.cur = B2.transform.find(x => x.id === nid);
     const inp = ansInput({ id: 'r2-in', class: 'ans wide', 'aria-label': 'Phrase transformée', enterkeyhint: 'done' });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); trGo(); } });
     $('#r2-card').replaceChildren(h('div', { class: 'row' }, h('span', { class: 'chip kind', 'aria-pressed': 'true' }, KINDS[it.k])), h('p', { class: 'consigna' }, it.i), h('p', { class: 'from' }, it.from, ' ', speakBtn(it.from)), inp);
     $('#r2-go').textContent = 'Vérifier'; trStats(); inp.focus({ preventScroll: true });
   }
-  function trStats() { $('#r2-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${R2.right} / ${R2.done}`)), h('span', {}, 'Exercices : ', h('b', {}, B2.transform.filter(x => R2.kinds.has(x.k)).length))); }
+  function trStats() { $('#r2-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${R2.right} / ${R2.done}`)), h('span', {}, 'Exercices : ', h('b', {}, B2.transform.filter(x => R2.kinds.has(x.k)).length)), serStat(R2)); }
   function trGo() {
     if (R2.state === 'shown') { nextTr(); return; }
     const it = R2.cur, inp = $('#r2-in'), r = gradeSentence(inp.value, it.a);
     if (r.level === 'empty') { inp.focus(); return; }
-    const ok = r.level === 'ok'; bump(P, 'tr', ok); if (r.level === 'minor') P.minor = (P.minor || 0) + 1; logSentence(r); touch(); R2.done++; if (ok) R2.right++;
+    const ok = r.level === 'ok'; bump(P, 'tr', ok); if (r.level === 'minor') P.minor = (P.minor || 0) + 1; logSentence(r); touch(); R2.done++; if (ok) R2.right++; serRec(R2, ok, it.id);
     inp.className = 'ans wide ' + (ok ? 'ok' : r.level === 'minor' ? 'acc' : 'bad'); inp.readOnly = true;
     const fb = gradeView(r, [ok ? null : h('p', { class: 'answer' }, 'Réponse : ', h('b', {}, r.right), ' ', speakBtn(r.right)), h('span', { class: 'why' }, it.w)]);
     $('#r2-card').append(fb);
-    if (r.level === 'grave') askValid(fb, it.i, it.from, it.a[0], inp.value.trim(), () => { P.tr.ok++; R2.right++; touch(); trStats(); });
+    if (r.level === 'grave') askValid(fb, it.i, it.from, it.a[0], inp.value.trim(), () => { P.tr.ok++; R2.right++; serFix(R2, it.id); touch(); trStats(); });
     R2.state = 'shown'; $('#r2-go').textContent = 'Suivant'; $('#r2-go').focus({ preventScroll: true }); trStats();
   }
   $('#r2-go').onclick = trGo; $('#r2-skip').onclick = nextTr;
@@ -1984,26 +2020,28 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
   };
   $('#hp-types').replaceChildren(...Object.entries(HT).map(([k, x]) => h('div', { class: 'card card-pad htype', 'data-k': k }, h('b', {}, x.name), h('p', {}, x.rule), h('p', { class: 'note' }, x.ex))),
     h('p', { class: 'note', style: 'grid-column:1/-1;margin:0' }, 'Règle d’or : jamais de futur ni de conditionnel après « si ». Plus-que-parfait = avoir / être à l’imparfait + participe ; conditionnel passé = avoir / être au conditionnel + participe.'));
-  const HP = { kinds: new Set(['1', '2', '3', '4']), order: [], cur: null, state: 'ask', done: 0, right: 0 };
-  ['1', '2', '3', '4'].forEach(k => $('#hp-filter').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: () => { if (HP.kinds.has(k)) { if (HP.kinds.size > 1) HP.kinds.delete(k); } else HP.kinds.add(k); document.querySelectorAll('#hp-filter button').forEach(b => b.setAttribute('aria-pressed', String(HP.kinds.has(b.dataset.k)))); HP.order = []; nextHip(); } }, HT[k].name)));
+  const HP = { kinds: new Set(['1', '2', '3', '4']), order: [], cur: null, state: 'ask', done: 0, right: 0, series: null };
+  ['1', '2', '3', '4'].forEach(k => $('#hp-filter').append(h('button', { type: 'button', class: 'chip kind', 'aria-pressed': 'true', 'data-k': k, onclick: () => { if (HP.kinds.has(k)) { if (HP.kinds.size > 1) HP.kinds.delete(k); } else HP.kinds.add(k); document.querySelectorAll('#hp-filter button').forEach(b => b.setAttribute('aria-pressed', String(HP.kinds.has(b.dataset.k)))); HP.order = []; HP.series = null; nextHip(); } }, HT[k].name)));
   function hipNodes(it, mk) {
     const parts = it.s.split(/(\[[^\]]+\])/); let n = 0;
     return h('p', { class: 'sentence' }, parts.map(seg => { const m = seg.match(/^\[([^\]]+)\]$/); if (!m) return seg; const i = n++; return [mk(i, it.a[i]), ' ', h('span', { class: 'inf' }, '(' + m[1] + ')')]; }));
   }
   function nextHip() {
-    if (!HP.order.length) HP.order = shuffle(B2.hipotesis.filter(x => HP.kinds.has(String(x.k)))).map(x => x.id);
-    const nid = HP.order.shift(); const it = HP.cur = B2.hipotesis.find(x => x.id === nid); HP.state = 'ask';
+    const nid = serNext(HP, () => shuffle(B2.hipotesis.filter(x => HP.kinds.has(String(x.k)))).map(x => x.id), () => serEnd(HP, { card: '#hp-card', hide: ['#hp-go', '#hp-skip'], unit: 'phrase', next: nextHip, stats: hpStats }));
+    if (nid === null) return;
+    $('#hp-go').hidden = false; $('#hp-skip').hidden = false;
+    const it = HP.cur = B2.hipotesis.find(x => x.id === nid);
     const ins = [];
     const s = hipNodes(it, (i, a) => { const inp = ansInput({ id: 'hp-in-' + i, 'aria-label': 'Trou ' + (i + 1), size: 13 }); ins.push(inp); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const nx = document.getElementById('hp-in-' + (i + 1)); nx ? nx.focus() : hipGo(); } }); return inp; });
     $('#hp-card').replaceChildren(h('div', { class: 'row' }, h('span', { class: 'chip kind', 'aria-pressed': 'true' }, HT[it.k].name)), s);
     $('#hp-go').textContent = 'Vérifier'; hpStats(); ins[0].focus({ preventScroll: true });
   }
-  function hpStats() { $('#hp-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${HP.right} / ${HP.done}`))); }
+  function hpStats() { $('#hp-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${HP.right} / ${HP.done}`)), serStat(HP)); }
   function hipGo() {
     if (HP.state === 'shown') { nextHip(); return; }
     const it = HP.cur; let all = true;
     it.a.forEach((acc, i) => { const inp = document.getElementById('hp-in-' + i), v = judge(inp.value, acc, null, null), good = v === 'ok'; if (!good) { all = false; if (v !== 'empty') logErr(inp.value, acc, null); } inp.className = 'ans ' + (good ? 'ok' : v === 'acc' ? 'acc' : 'bad'); inp.readOnly = true; });
-    bump(P, 'hip', all); touch(); HP.done++; if (all) HP.right++;
+    bump(P, 'hip', all); touch(); HP.done++; if (all) HP.right++; serRec(HP, all, it.id);
     const solved = fillSentence(it.s.replace(/\[[^\]]+\]/, it.a[0][0]), it.a[1][0]);
     $('#hp-card').append(h('div', { class: 'feedback ' + (all ? 'ok' : 'bad') }, h('b', {}, all ? 'Correct.' : 'Solution : '), all ? '' : h('b', {}, solved), ' ', speakBtn(solved), h('span', { class: 'why' }, it.w + ' (' + HT[it.k].rule + ')')));
     HP.state = 'shown'; $('#hp-go').textContent = 'Suivant'; $('#hp-go').focus({ preventScroll: true }); hpStats();

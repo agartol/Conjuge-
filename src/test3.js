@@ -45,7 +45,7 @@ fs.writeFileSync('preview.html', skel(fs.readFileSync('atelier-conjugaison.html'
   for (let i = 0; i < B.frases.length; i++) { const id = await page.getAttribute('#f-card', 'data-id'); const it = B.frases.find(f => f.id === id);
     await page.fill('#f-in', it.a[0]); await page.click('#f-go');
     const t = await page.textContent('#f-card .feedback'); if (!t.startsWith('Correct')) { fb++; console.log('FRASE FAIL', id, t); }
-    await page.click('#f-go'); }
+    await page.click('#f-go'); { const nsr = page.locator('#f-card button:has-text("Nouvelle série")'); if (await nsr.count()) await nsr.click(); } }
   console.log('frases fail', fb);
   // irregulares: click every verb
   await page.click('.tab[data-view="irregulares"]');

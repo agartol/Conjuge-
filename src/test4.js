@@ -64,6 +64,7 @@ window.claude = { use: async n => n === 'sample' ? mockSample : null };`;
     if (i === 0) { await page.click('#r2-card .btn.small'); await page.waitForTimeout(500); console.log('askValid:', (await page.textContent('#r2-card')).includes('correcte elle aussi')); await page.screenshot({ path: 'shots/n-transf.png' }); }
     else if (!fb.startsWith('Correct')) { trFail++; console.log('TR FAIL', it.id, fb.slice(0, 80)); }
     await page.click('#r2-go');
+    { const nsr = page.locator('#r2-card button:has-text("Nouvelle série")'); if (await nsr.count()) await nsr.click(); }
   }
   console.log('transform fails', trFail);
   // hipótesis all
@@ -75,6 +76,7 @@ window.claude = { use: async n => n === 'sample' ? mockSample : null };`;
     await page.click('#hp-go'); const fb = await page.textContent('#hp-card .feedback'); if (!fb.startsWith('Correct')) { hpFail++; console.log('HP FAIL', it.id, fb.slice(0, 60)); }
     if (i === 0) await page.screenshot({ path: 'shots/n-hip.png' });
     await page.click('#hp-go');
+    { const nsr = page.locator('#hp-card button:has-text("Nouvelle série")'); if (await nsr.count()) await nsr.click(); }
   }
   console.log('hip fails', hpFail);
   // dictado
