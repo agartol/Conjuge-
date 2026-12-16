@@ -29,6 +29,7 @@ Se publica con GitHub Pages desde la rama `main`: https://agartol.github.io/Conj
    - `node tgrade.js` — pruebas del corrector de frases.
    - `node tgram.js` — responde bien a todos los ejercicios de gramática y comprueba que se aceptan.
    - `node tvoc.js` — prueba cada palabra del vocabulario (escribir y elegir) y los textos con huecos.
+   - `node tvserie.js` — vocabulario: la serie termina con « Série terminée ! » después de cada palabra del tema (20 en « tous les thèmes ») y « Refaire mes erreurs » funciona.
    - `node tsess.js` — sesión diaria: simula tres días y comprueba que los ejercicios son nuevos cada día y que los fallados vuelven a la sesión siguiente.
    - `node trev.js` — séances de révision (Aujourd’hui): lanza cada una, comprueba el número de ejercicios, los temas y que se guarda el mejor resultado.
    - `node tracha.js` — racha con segunda oportunidad (varios patrones de días cumplidos y fallados).

@@ -6241,7 +6241,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
   BANK3.topics.forEach(t => { ERRCAT['g_' + t.id] = { name: t.name, tip: t.tip, go: () => { go(t.g); gOpenTopic(t.id); }, btn: 'Revoir la fiche et s’entraîner' }; });
 
   /* ---------- Vocabulaire ---------- */
-  const VO = { theme: null, mode: 'choose', order: [], cur: null, state: 'ask', done: 0, right: 0 };
+  const VO = { theme: null, mode: 'choose', order: [], cur: null, state: 'ask', done: 0, right: 0, series: null };
   const VOM = { list: 'Liste', choose: 'Choisir la traduction', write: 'Écrire en français', texte: 'Texte à trous' };
   const voWords = () => (VO.theme === 'mix' ? LEX.themes : LEX.themes.filter(t => t.id === VO.theme)).flatMap(t => t.words.map(w => ({ fr: w[0], es: w[1], g: w[2] || '', th: t.id, k: t.id + '|' + w[0] })));
   const ART = /^(le|la|les|l['’]|un|une|des)\s*/i;
@@ -6266,7 +6266,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     $('#vo-main').hidden = !VO.theme;
   }
   function voOpen(id) {
-    VO.theme = id; VO.order = []; VO.done = VO.right = 0;
+    VO.theme = id; VO.order = []; VO.series = null; VO.done = VO.right = 0;
     if (id !== 'mix' && !voStat(id).n) VO.mode = 'list'; else if (VO.mode === 'list') VO.mode = 'choose';
     voRender(); voMode(VO.mode);
     $('#vo-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -6275,7 +6275,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     VO.mode = m;
     $('#vo-modes').replaceChildren(...Object.entries(VOM).map(([k, name]) => h('button', { type: 'button', class: 'chip kind', 'aria-pressed': String(k === m), onclick: () => voMode(k) }, name)));
     $('#vo-list').hidden = m !== 'list'; $('#vo-practice').hidden = m === 'list' || m === 'texte'; $('#vo-text').hidden = m !== 'texte';
-    if (m === 'list') voList(); else if (m === 'texte') voText(); else { VO.order = []; voNext(); }
+    if (m === 'list') voList(); else if (m === 'texte') voText(); else { VO.order = []; VO.series = null; voNext(); }
   }
   function voList() {
     const ws = voWords();
@@ -6284,11 +6284,37 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
       h('div', { class: 'actions', style: 'margin-top:14px' }, h('button', { class: 'btn primary', type: 'button', onclick: () => voMode('choose') }, 'Je m’entraîne')));
     voStats();
   }
-  function voStats() { $('#vo-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${VO.right} / ${VO.done}`)), h('span', {}, 'Mots : ', h('b', {}, voWords().length))); }
+  function voStats() {
+    const S = VO.series, inPr = S && (VO.mode === 'choose' || VO.mode === 'write');
+    $('#vo-stats').replaceChildren(h('span', {}, 'Cette séance : ', h('b', {}, `${VO.right} / ${VO.done}`)),
+      inPr ? h('span', {}, 'Série : ', h('b', {}, `${VO.state === 'end' ? S.total : S.total - VO.order.length} / ${S.total}`)) : h('span', {}, 'Mots : ', h('b', {}, voWords().length)));
+  }
+  // Fin de série : chaque mot du thème une fois (20 au maximum en « tous les thèmes »).
+  function voSeriesEnd() {
+    const S = VO.series, skipped = S.total - S.done, perfect = S.done === S.total && S.right === S.total;
+    VO.cur = null; VO.state = 'end'; $('#vo-go').hidden = true; $('#vo-skip').hidden = true;
+    const restart = keys => { VO.order = keys || []; VO.series = keys ? { total: keys.length, done: 0, right: 0, wrong: [] } : null; voNext(); voRender(); };
+    const other = VO.mode === 'choose' ? 'write' : 'choose';
+    $('#vo-card').replaceChildren(
+      h('p', { class: 'vo-word', style: 'margin:0' }, perfect ? 'Série terminée : sans faute !' : 'Série terminée !'),
+      h('p', { class: 'intro', style: 'margin:0' }, `Tu as fait ${S.done} mot${S.done > 1 ? 's' : ''} sur ${S.total}`, skipped ? ` (${skipped} passé${skipped > 1 ? 's' : ''})` : '', ' : ', h('b', {}, `${S.right} bonne${S.right > 1 ? 's' : ''} réponse${S.right > 1 ? 's' : ''}`), '.'),
+      h('div', { class: 'actions' },
+        S.wrong.length ? h('button', { class: 'btn primary', type: 'button', onclick: () => restart(shuffle(S.wrong.slice())) }, `Refaire mes erreurs (${S.wrong.length})`) : '',
+        h('button', { class: S.wrong.length ? 'btn' : 'btn primary', type: 'button', onclick: () => restart(null) }, 'Recommencer la série'),
+        h('button', { class: 'btn', type: 'button', onclick: () => voMode(other) }, VOM[other]),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => $('#vo-themes').scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 'Choisir un autre thème')));
+    const c = $('#vo-card'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    if (perfect) santa();
+    voStats();
+  }
+  function voSeriesRec(ok) { const S = VO.series; if (!S) return; S.done++; if (ok) S.right++; else S.wrong.push(VO.cur.k); }
   function voPickOrder(ws) { return shuffle(ws).sort((a, b) => { const sa = P.vseen[a.k] || [0, 0], sb = P.vseen[b.k] || [0, 0]; return (sa[1] ? sa[0] / sa[1] : -1) - (sb[1] ? sb[0] / sb[1] : -1); }); }
   function voNext() {
     const ws = voWords();
-    if (!VO.order.length) VO.order = voPickOrder(ws).map(w => w.k);
+    if (!VO.order.length && VO.series) return voSeriesEnd();
+    $('#vo-skip').hidden = false;
+    if (!VO.order.length) VO.order = voPickOrder(ws).map(w => w.k).slice(0, VO.theme === 'mix' ? 20 : undefined);
+    if (!VO.series) VO.series = { total: VO.order.length, done: 0, right: 0, wrong: [] };
     const k = VO.order.shift(); VO.cur = ws.find(w => w.k === k); VO.state = 'ask';
     voRenderItem($('#vo-card'), VO.cur, VO.mode, voGo, i => voAnswer(i));
     $('#vo-go').textContent = 'Vérifier'; $('#vo-go').hidden = VO.mode === 'choose'; voStats();
@@ -6336,13 +6362,13 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
   function voGo() {
     if (VO.state === 'shown') { voNext(); voRender(); return; }
     const card = $('#vo-card'), r = voCheckWrite(card, VO.cur); if (!r) return;
-    voRec(VO.cur, r.ok, r.you); VO.done++; if (r.ok) VO.right++;
+    voRec(VO.cur, r.ok, r.you); VO.done++; if (r.ok) VO.right++; voSeriesRec(r.ok);
     card.append(r.fb); VO.state = 'shown'; $('#vo-go').textContent = 'Suivant'; $('#vo-go').hidden = false; $('#vo-go').focus({ preventScroll: true }); voStats();
   }
   function voAnswer(o) {
-    if (VO.state === 'shown') return;
+    if (VO.state !== 'ask') return;
     const card = $('#vo-card'), r = voCheckPick(card, VO.cur, o);
-    voRec(VO.cur, r.ok, null); VO.done++; if (r.ok) VO.right++;
+    voRec(VO.cur, r.ok, null); VO.done++; if (r.ok) VO.right++; voSeriesRec(r.ok);
     card.append(r.fb); VO.state = 'shown'; $('#vo-go').textContent = 'Suivant'; $('#vo-go').hidden = false; $('#vo-go').focus({ preventScroll: true }); voStats();
   }
   $('#vo-go').onclick = voGo; $('#vo-skip').onclick = () => voNext();
