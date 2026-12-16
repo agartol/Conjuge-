@@ -3082,7 +3082,8 @@ const BANK3 = {
         ['Après le nom', 'La plupart des adjectifs : couleur, nationalité, forme, adjectifs longs, participes.', ['une voiture rouge, un étudiant italien, une table ronde, un film intéressant']],
         ['Avant le nom', 'Adjectifs courts et fréquents : beauté (beau, joli), âge (jeune, vieux, nouveau), qualité (bon, mauvais), taille (grand, petit, gros, long).', ['une jolie maison, un vieux pont, une bonne idée']],
         ['bel, nouvel, vieil', 'Devant un nom masculin qui commence par une voyelle ou un h muet.', ['un bel appartement, un nouvel ami, un vieil homme']],
-        ['Le sens change', 'un grand homme (célèbre) / un homme grand (taille) ; mon ancien appartement (d’avant) / un meuble ancien (vieux) ; ma propre chambre (à moi) / une chambre propre (rangée) ; un cher ami (aimé) / un sac cher (prix).', []]
+        ['Le sens change', 'un grand homme (célèbre) / un homme grand (taille) ; mon ancien appartement (d’avant) / un meuble ancien (vieux) ; ma propre chambre (à moi) / une chambre propre (rangée) ; un cher ami (aimé) / un sac cher (prix).', []],
+        ['Plusieurs adjectifs avec le même nom', 'Chaque adjectif garde sa place : les courts avant, les autres après. Après le nom, l’adjectif qui classe (nationalité, domaine : économique, politique, scientifique) vient en premier, juste après le nom ; l’adjectif qui donne une appréciation vient ensuite. Deux adjectifs de même nature après le nom se relient par et. Deux adjectifs avant le nom : surtout joli / beau / bon + petit / grand. Avec un nombre : nombre + premier / dernier + nom.', ['une jolie robe bleue, un petit restaurant italien', 'un vin espagnol excellent, une réforme économique importante', 'une femme intelligente et drôle, une robe bleue et blanche', 'un joli petit village, une belle grande maison', 'les deux premières semaines, les trois derniers jours']]
       ],
       exc: [
         ['Bel, nouvel, vieil devant une voyelle (masculin singulier)', 'Au pluriel : beaux, nouveaux, vieux.',
@@ -3097,8 +3098,17 @@ const BANK3 = {
         ['Des → de devant un adjectif placé avant le nom', 'Registre soigné ; à l’oral, on entend aussi des.',
           ['de beaux jardins, de bonnes idées'],
           []],
+        ['Plusieurs adjectifs : chacun reste à sa place', 'On ne met pas tous les adjectifs du même côté du nom.',
+          ['une jolie maison blanche', 'un vieil ami anglais'],
+          ['une maison jolie blanche', 'une jolie blanche maison']],
+        ['Nombre + premier / dernier, et non l’inverse', '',
+          ['les deux premières semaines', 'les trois derniers jours'],
+          ['les premières deux semaines', 'les derniers trois jours']],
+        ['Deux couleurs ou deux qualités du même type : avec et', '',
+          ['un drapeau rouge et blanc', 'un professeur patient et drôle'],
+          ['un drapeau rouge blanc']],
       ],
-      note: 'Avec deux adjectifs, chacun garde sa place : une jolie robe bleue.',
+      note: 'Avec plusieurs adjectifs, chacun garde sa place : une jolie robe bleue ; un petit restaurant italien excellent.',
       links: [],
       ex: [
         { k: 'q', s: 'J’ai acheté ___.', o: ['une voiture rouge', 'une rouge voiture'], c: 0, w: 'Les couleurs se placent après le nom.' },
@@ -3130,7 +3140,17 @@ const BANK3 = {
         { k: 'g', s: 'C’est une ___ ville. (petit)', a: ['petite'], w: 'Petit avant le nom, accord au féminin.' },
         { k: 't', i: 'Ajoute les adjectifs à la bonne place.', f: 'Il a acheté une voiture. (petit, électrique)', a: ['Il a acheté une petite voiture électrique.'], w: 'Petit avant, électrique après.' },
         { k: 't', i: 'Ajoute les adjectifs à la bonne place.', f: 'C’est une maison. (vieux, blanc)', a: ['C’est une vieille maison blanche.'], w: 'Vieux avant, la couleur après ; accord au féminin.' },
-        { k: 't', i: 'Ajoute l’adjectif à la bonne place.', f: 'J’ai vu une exposition. (intéressant)', a: ['J’ai vu une exposition intéressante.'], w: 'Adjectif long après le nom ; accord au féminin.' }
+        { k: 't', i: 'Ajoute l’adjectif à la bonne place.', f: 'J’ai vu une exposition. (intéressant)', a: ['J’ai vu une exposition intéressante.'], w: 'Adjectif long après le nom ; accord au féminin.' },
+        { k: 'q', s: 'Ils habitent dans une ___.', o: ['jolie maison blanche', 'maison jolie blanche', 'jolie blanche maison'], c: 0, w: 'Chaque adjectif garde sa place : jolie avant, blanche (couleur) après.' },
+        { k: 'q', s: 'Nous avons dîné dans ___.', o: ['un petit restaurant italien', 'un italien petit restaurant', 'un restaurant petit italien'], c: 0, w: 'Petit avant le nom, italien (nationalité) après.' },
+        { k: 'q', s: 'J’ai rencontré ___.', o: ['une étudiante espagnole très sympathique', 'une étudiante très sympathique espagnole', 'une espagnole étudiante très sympathique'], c: 0, w: 'Après le nom : d’abord la nationalité, puis l’appréciation.' },
+        { k: 'q', s: 'Cet été, nous avons visité ___.', o: ['un joli petit village', 'un petit joli village', 'un village joli petit'], c: 0, w: 'Deux adjectifs avant le nom : joli + petit.' },
+        { k: 'q', s: 'Il a plu pendant ___ du mois.', o: ['les deux premières semaines', 'les premières deux semaines', 'les deux semaines premières'], c: 0, w: 'Nombre + premier / dernier + nom.' },
+        { k: 'q', s: 'Elle porte ___.', o: ['une robe bleue et blanche', 'une robe bleue blanche', 'une bleue et blanche robe'], c: 0, w: 'Deux couleurs après le nom, reliées par et.' },
+        { k: 'q', s: 'Le gouvernement prépare ___.', o: ['une réforme économique importante', 'une économique réforme importante', 'une réforme importante économique'], c: 0, w: 'L’adjectif qui classe (économique) reste collé au nom ; l’appréciation vient ensuite.' },
+        { k: 'g', s: 'Elle a passé les trois ___ (dernier) jours de ses vacances à la plage.', a: ['derniers'], w: 'Nombre + dernier + nom ; accord au masculin pluriel.' },
+        { k: 't', i: 'Ajoute les adjectifs « vieux » et « américain » à leur place.', f: 'J’ai acheté une voiture.', a: ['J’ai acheté une vieille voiture américaine.'], w: 'Vieille avant le nom, américaine (nationalité) après ; accord au féminin.' },
+        { k: 't', i: 'Ajoute les adjectifs « petit » et « noir » à leur place.', f: 'Nous avons un chat.', a: ['Nous avons un petit chat noir.'], w: 'Petit avant le nom, noir (couleur) après.' }
       ]
     }
     ,
