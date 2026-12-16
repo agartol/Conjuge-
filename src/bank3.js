@@ -3036,7 +3036,127 @@ const BANK3 = {
         { k: 't', i: 'Mets la phrase au passé composé.', f: 'Nous nous offrons des fleurs.', a: ['Nous nous sommes offert des fleurs.'], w: 'COD (des fleurs) après le verbe → pas d’accord.' },
         { k: 't', i: 'Mets la phrase à la forme négative (ne… pas).', f: 'Elle s’est maquillée.', a: ['Elle ne s’est pas maquillée.'], w: 'Ne + pronom réfléchi + auxiliaire + pas + participe.' }
       ]
+    },
+    {
+      id: 'futant', g: 'phrase', name: 'Le futur antérieur',
+      tip: 'avoir ou être au futur simple + participe passé. Il exprime une action future terminée avant une autre action future (quand, dès que, lorsque, une fois que, après que).',
+      fiche: [
+        ['Formation', 'avoir ou être au futur simple + participe passé (mêmes règles d’auxiliaire et d’accord qu’au passé composé).', ['j’aurai fini, tu auras pris, il aura vu', 'elle sera partie, nous nous serons levés']],
+        ['L’antériorité dans le futur', 'Une action sera terminée avant une autre action future. On l’emploie surtout après quand, lorsque, dès que, aussitôt que, une fois que, après que.', ['Quand tu arriveras, j’aurai préparé le dîner.', 'Dès que j’aurai fini, je t’appellerai.']],
+        ['Une action terminée à un moment du futur', 'Avec à + heure, d’ici, dans, avant.', ['À 20 heures, j’aurai terminé.', 'D’ici juin, nous aurons déménagé.']],
+        ['Une supposition sur le passé', 'Le futur antérieur peut aussi exprimer une explication probable.', ['Il n’est pas venu ? Il aura oublié.']],
+        ['Futur simple ou futur antérieur ?', 'Deux actions en même temps → futur simple. Une action finie avant l’autre → futur antérieur.', ['Quand il fera beau, nous sortirons.', 'Quand nous aurons mangé, nous sortirons.']]
+      ],
+      exc: [
+        ['Après quand, dès que, une fois que : pas de présent pour le futur', 'En français, le temps reste au futur dans les deux parties de la phrase.', ['Quand j’aurai fini, je sortirai.', 'Dès qu’il arrivera, nous partirons.'], ['Quand j’ai fini, je sortirai.', 'Dès qu’il arrive, nous partirons.']],
+        ['Après si : jamais de futur', 'Ni futur simple ni futur antérieur après si.', ['Si tu as fini avant six heures, on ira au cinéma.'], ['Si tu auras fini avant six heures, on ira au cinéma.']],
+        ['Être ou avoir : les mêmes verbes qu’au passé composé', '', ['Elles seront arrivées.', 'Nous nous serons reposés.'], ['Elles auront arrivé.', 'Nous nous aurons reposés.']],
+        ['Accord avec le COD placé avant', '', ['Je te rendrai tes copies quand je les aurai corrigées.'], ['Je te rendrai tes copies quand je les aurai corrigé.']]
+      ],
+      note: 'Pour le reconnaître : le futur antérieur a deux mots (aurai fini, sera parti), le futur simple un seul (finirai, partira).',
+      links: [],
+      ex: [
+        { k: 'g', s: 'Quand tu rentreras, je ___ (finir) mes devoirs.', a: ['aurai fini', 'aurai déjà fini'], w: 'Action terminée avant une autre action future → futur antérieur.' },
+        { k: 'g', s: 'Dès que nous ___ (recevoir) les résultats, nous vous écrirons.', a: ['aurons reçu'], w: 'Dès que + futur antérieur : la réception est finie avant l’écriture.' },
+        { k: 'g', s: 'Elle t’appellera quand elle ___ (arriver) à l’hôtel.', a: ['sera arrivée'], w: 'Arriver → être ; accord avec elle.' },
+        { k: 'g', s: 'Une fois que vous ___ (lire) le texte, vous répondrez aux questions.', a: ['aurez lu'], w: 'Une fois que + futur antérieur.' },
+        { k: 'g', s: 'À 22 heures, les invités ___ (partir).', a: ['seront partis', 'seront déjà partis'], w: 'Action terminée à un moment du futur ; partir → être.' },
+        { k: 'g', s: 'D’ici la fin de l’année, ils ___ (terminer) les travaux.', a: ['auront terminé'], w: 'D’ici + date → action terminée à ce moment-là.' },
+        { k: 'g', s: 'Je te prêterai ce roman dès que je l’___ (lire).', a: ['aurai lu'], w: 'Dès que + futur antérieur.' },
+        { k: 'g', s: 'Lorsque tu ___ (voir) ce film, tu comprendras.', a: ['auras vu'], w: 'Lorsque + futur antérieur, puis futur simple.' },
+        { k: 'g', s: 'Nous partirons en vacances après que les enfants ___ (passer) leurs examens.', a: ['auront passé'], w: 'Après que + indicatif (ici futur antérieur).' },
+        { k: 'g', s: 'Quand elles ___ (se reposer), elles reprendront la route.', a: ['se seront reposées'], w: 'Verbe pronominal → être ; accord avec elles.' },
+        { k: 'g', s: 'Dans deux ans, j’___ (obtenir) mon diplôme.', a: ['aurai obtenu'], w: 'Action terminée à un moment du futur.' },
+        { k: 'g', s: 'Tu pourras sortir quand tu ___ (ranger) ta chambre.', a: ['auras rangé'], w: 'Il faut d’abord ranger, puis sortir → futur antérieur.' },
+        { k: 'g', s: 'Dès qu’il ___ (faire) beau, nous irons à la plage.', a: ['fera'], w: 'Les deux actions sont simultanées → futur simple.' },
+        { k: 'g', s: 'Quand vous ___ (finir) de manger, vous débarrasserez la table.', a: ['aurez fini'], w: 'Futur antérieur, puis futur simple.' },
+        { k: 'g', s: 'Le colis ___ (être) livré avant samedi.', a: ['aura été'], w: 'Futur antérieur passif : aura été + participe passé.' },
+        { k: 'g', s: 'Après que tu ___ (signer) le contrat, tu recevras une copie.', a: ['auras signé'], w: 'Après que + futur antérieur.' },
+        { k: 'g', s: 'Quand l’avion ___ (atterrir), nous rallumerons nos téléphones.', a: ['aura atterri'], w: 'Atterrir se conjugue avec avoir.' },
+        { k: 'g', s: 'Elle n’est pas venue au rendez-vous. Elle ___ (oublier).', a: ['aura oublié'], w: 'Le futur antérieur peut exprimer une supposition sur le passé.' },
+        { k: 'g', s: 'Lorsque nous ___ (visiter) le musée, nous déjeunerons.', a: ['aurons visité'], w: 'Visiter d’abord, déjeuner ensuite → futur antérieur.' },
+        { k: 'q', s: 'Quand j’___ mon travail, je sortirai.', o: ['aurai fini', 'ai fini', 'finis'], c: 0, w: 'Quand + futur antérieur (jamais le passé composé pour le futur).' },
+        { k: 'q', s: 'Dès qu’il ___, appelle-moi.', o: ['sera arrivé', 'est arrivé', 'aura arrivé'], c: 0, w: 'Arriver → être, au futur antérieur.' },
+        { k: 'q', s: 'Si tu ___ avant six heures, on ira au cinéma.', o: ['as fini', 'auras fini', 'aurais fini'], c: 0, w: 'Après si, jamais de futur.' },
+        { k: 'q', s: 'Elles ___ avant la nuit.', o: ['seront rentrées', 'auront rentré', 'seront rentré'], c: 0, w: 'Rentrer → être ; accord avec elles.' },
+        { k: 'q', s: 'Quel temps ? « Nous aurons déménagé en juin. » ___', o: ['futur antérieur', 'plus-que-parfait', 'conditionnel passé'], c: 0, w: 'Avoir au futur (aurons) + participe passé.' },
+        { k: 'q', s: 'Quand il ___ beau, nous ferons un pique-nique.', o: ['fera', 'aura fait', 'fait'], c: 0, w: 'Actions simultanées → futur simple.' },
+        { k: 'q', s: 'Je vous rendrai vos copies quand je les ___.', o: ['aurai corrigées', 'aurai corrigé', 'ai corrigées'], c: 0, w: 'Futur antérieur ; COD les placé avant → accord.' },
+        { k: 'q', s: 'Une fois que tu ___ la recette, tu pourras cuisiner seul.', o: ['auras appris', 'apprendrais', 'as appris'], c: 0, w: 'Une fois que + futur antérieur.' },
+        { k: 't', i: 'Relie les deux phrases avec « quand » (futur antérieur + futur simple).', f: 'Je finirai mes études. Ensuite, je voyagerai.', a: ['Quand j’aurai fini mes études, je voyagerai.', 'Je voyagerai quand j’aurai fini mes études.', 'Quand j’aurai terminé mes études, je voyagerai.'], w: 'L’action finie en premier est au futur antérieur.' },
+        { k: 't', i: 'Relie les deux phrases avec « dès que ».', f: 'Tu recevras le colis. Ensuite, tu me préviendras.', a: ['Dès que tu auras reçu le colis, tu me préviendras.', 'Tu me préviendras dès que tu auras reçu le colis.'], w: 'Dès que + futur antérieur, puis futur simple.' },
+        { k: 't', i: 'Mets la phrase au futur antérieur.', f: 'Elle part.', a: ['Elle sera partie.'], w: 'Partir → être ; accord avec elle.' },
+        { k: 't', i: 'Mets la phrase au futur antérieur.', f: 'Nous écrivons la lettre.', a: ['Nous aurons écrit la lettre.'], w: 'Avoir au futur + participe passé.' },
+        { k: 't', i: 'Relie les deux phrases avec « une fois que ».', f: 'Vous lirez la consigne. Ensuite, vous commencerez.', a: ['Une fois que vous aurez lu la consigne, vous commencerez.', 'Vous commencerez une fois que vous aurez lu la consigne.'], w: 'Une fois que + futur antérieur.' },
+        { k: 't', i: 'Mets la phrase au futur antérieur.', f: 'Ils se lèvent.', a: ['Ils se seront levés.'], w: 'Verbe pronominal → être ; accord avec ils.' }
+      ]
+    },
+    {
+      id: 'recit', g: 'phrase', name: 'Les temps du récit : imparfait, passé composé, plus-que-parfait',
+      tip: 'Passé composé : les actions et les événements. Imparfait : le décor, la description, les habitudes, l’action en cours. Plus-que-parfait : une action antérieure (retour en arrière).',
+      fiche: [
+        ['Le passé composé : les actions', 'Actions ponctuelles, qui se suivent, ou de durée limitée (même longue).', ['Il est entré, il a salué et il s’est assis.', 'J’ai vécu trois ans à Lyon.']],
+        ['L’imparfait : le décor', 'Description, circonstances, état, habitudes, action en cours au moment d’un événement.', ['Il faisait froid et la rue était vide.', 'Quand j’étais petit, je jouais au foot le mercredi.', 'Je lisais quand le téléphone a sonné.']],
+        ['Le plus-que-parfait : le retour en arrière', 'Une action terminée avant une autre action passée.', ['Quand je suis arrivé, le train était parti.', 'Il était fatigué parce qu’il avait mal dormi.']],
+        ['Les marqueurs', 'soudain, tout à coup, un jour, ce jour-là, pendant deux heures → passé composé. D’habitude, souvent, tous les jours, autrefois, à cette époque → imparfait. Déjà, la veille, avant → plus-que-parfait.', ['Tout à coup, la lumière s’est éteinte.', 'À cette époque, nous habitions à la campagne.', 'La veille, il avait neigé.']]
+      ],
+      exc: [
+        ['Durée limitée → passé composé, même si elle est longue', 'Si on dit quand l’action a commencé et fini, ou combien de temps elle a duré, on utilise le passé composé.', ['J’ai habité dix ans à Valence.', 'Il a plu toute la journée.'], ['J’habitais dix ans à Valence.']],
+        ['Action en cours interrompue : imparfait + passé composé', 'L’action longue est à l’imparfait, l’événement qui l’interrompt au passé composé.', ['Je dormais quand tu as appelé.'], ['J’ai dormi quand tu as appelé.']],
+        ['Une habitude → imparfait', 'Le dimanche (= tous les dimanches), d’habitude, chaque été.', ['Le dimanche, nous allions chez ma grand-mère.'], ['Le dimanche, nous sommes allés chez ma grand-mère.']],
+        ['Pour revenir en arrière → plus-que-parfait', 'Une cause antérieure ne se met pas à l’imparfait.', ['Il a raté le bus parce qu’il s’était levé tard.'], ['Il a raté le bus parce qu’il se levait tard.']]
+      ],
+      note: 'Astuce : imagine un film. Le décor (imparfait), ce qui se passe à l’écran (passé composé), un flash-back (plus-que-parfait).',
+      links: [],
+      ex: [
+        { k: 'g', s: 'Quand j’___ (être) petite, j’allais à l’école à pied.', a: ['étais'], w: 'Description dans le passé → imparfait.' },
+        { k: 'g', s: 'Hier, nous ___ (visiter) le musée du Prado.', a: ['avons visité'], w: 'Action ponctuelle (hier) → passé composé.' },
+        { k: 'g', s: 'Il ___ (pleuvoir) et il faisait froid ce soir-là.', a: ['pleuvait'], w: 'Décor, circonstances → imparfait.' },
+        { k: 'g', s: 'Je regardais la télé quand quelqu’un ___ (frapper) à la porte.', a: ['a frappé'], w: 'Événement qui interrompt une action en cours → passé composé.' },
+        { k: 'g', s: 'Elle ___ (dormir) quand le réveil a sonné.', a: ['dormait'], w: 'Action en cours → imparfait.' },
+        { k: 'g', s: 'Quand nous sommes arrivés, le film ___ (commencer).', a: ['avait commencé', 'avait déjà commencé'], w: 'Action terminée avant l’arrivée → plus-que-parfait.' },
+        { k: 'g', s: 'Il était triste parce qu’il ___ (perdre) son chien la veille.', a: ['avait perdu'], w: 'Retour en arrière (la veille) → plus-que-parfait.' },
+        { k: 'g', s: 'Tous les étés, nous ___ (partir) en Bretagne.', a: ['partions'], w: 'Habitude → imparfait.' },
+        { k: 'g', s: 'Soudain, la lumière ___ (s’éteindre).', a: ['s’est éteinte'], w: 'Soudain → événement au passé composé ; accord avec la lumière.' },
+        { k: 'g', s: 'J’___ (habiter) cinq ans à Lyon, de 2015 à 2020.', a: ['ai habité'], w: 'Durée limitée → passé composé.' },
+        { k: 'g', s: 'La maison ___ (avoir) un grand jardin et des volets bleus.', a: ['avait'], w: 'Description → imparfait.' },
+        { k: 'g', s: 'Ce matin-là, je ___ (se lever) à six heures.', a: ['me suis levé', 'me suis levée', 'me suis levé(e)'], w: 'Action ponctuelle → passé composé.' },
+        { k: 'g', s: 'Elle a retrouvé le livre qu’elle ___ (oublier) dans le train.', a: ['avait oublié'], w: 'Oublier avant de retrouver → plus-que-parfait.' },
+        { k: 'g', s: 'Pendant que je ___ (cuisiner), mon frère mettait la table.', a: ['cuisinais'], w: 'Deux actions en cours en même temps → imparfait.' },
+        { k: 'g', s: 'Un jour, il ___ (décider) de tout quitter.', a: ['a décidé'], w: 'Un jour → événement au passé composé.' },
+        { k: 'g', s: 'Il ___ (pleuvoir) toute la journée hier.', a: ['a plu'], w: 'Durée limitée (toute la journée d’hier) → passé composé.' },
+        { k: 'g', s: 'Nous étions épuisés : nous ___ (marcher) pendant six heures.', a: ['avions marché'], w: 'La cause est antérieure → plus-que-parfait.' },
+        { k: 'g', s: 'D’habitude, mon père ___ (prendre) le bus, mais ce jour-là, il ___ (prendre) sa voiture.', a: [['prenait'], ['a pris']], w: 'Habitude → imparfait ; ce jour-là → passé composé.' },
+        { k: 'g', s: 'Quand elle est entrée, elle a vu que quelqu’un ___ (ouvrir) la fenêtre.', a: ['avait ouvert'], w: 'Action terminée avant son entrée → plus-que-parfait.' },
+        { k: 'g', s: 'À cette époque, il n’y ___ (avoir) pas de téléphones portables.', a: ['avait'], w: 'À cette époque → description à l’imparfait.' },
+        { k: 'g', s: 'Le témoin a raconté que l’homme ___ (porter) un manteau noir.', a: ['portait'], w: 'Description → imparfait.' },
+        { k: 'q', s: 'Quand j’étais enfant, je ___ au foot tous les mercredis.', o: ['jouais', 'ai joué', 'avais joué'], c: 0, w: 'Habitude → imparfait.' },
+        { k: 'q', s: 'Je lisais quand le téléphone ___.', o: ['a sonné', 'sonnait', 'avait sonné'], c: 0, w: 'Événement qui interrompt → passé composé.' },
+        { k: 'q', s: 'Il n’a pas pu entrer parce qu’il ___ ses clés au bureau.', o: ['avait oublié', 'oubliait', 'oubliera'], c: 0, w: 'Oublier avant de vouloir entrer → plus-que-parfait.' },
+        { k: 'q', s: 'Elle ___ trois ans en Allemagne, puis elle est rentrée en Espagne.', o: ['a vécu', 'vivait', 'avait vécu'], c: 0, w: 'Durée limitée et actions qui se suivent → passé composé.' },
+        { k: 'q', s: 'Ce jour-là, il ___ très beau.', o: ['faisait', 'a fait', 'avait fait'], c: 0, w: 'La météo est le décor → imparfait.' },
+        { k: 'q', s: 'Tout à coup, un chat ___ devant la voiture.', o: ['a traversé', 'traversait', 'avait traversé'], c: 0, w: 'Tout à coup → passé composé.' },
+        { k: 'q', s: 'Pour une habitude dans le passé, on utilise ___.', o: ['l’imparfait', 'le passé composé', 'le plus-que-parfait'], c: 0, w: 'Habitude, répétition → imparfait.' },
+        { k: 't', i: 'Mets la phrase au passé (imparfait + passé composé).', f: 'Je dors quand tu appelles.', a: ['Je dormais quand tu as appelé.'], w: 'Action en cours → imparfait ; interruption → passé composé.' },
+        { k: 't', i: 'Mets la phrase au passé (passé composé + plus-que-parfait).', f: 'J’arrive à la gare, mais le train est parti.', a: ['Je suis arrivé à la gare, mais le train était parti.', 'Je suis arrivée à la gare, mais le train était parti.', 'Je suis arrivé(e) à la gare, mais le train était parti.'], w: 'Le départ du train est antérieur → plus-que-parfait.' },
+        { k: 't', i: 'Mets la phrase au passé (imparfait + passé composé).', f: 'Il fait beau, alors nous allons à la plage.', a: ['Il faisait beau, alors nous sommes allés à la plage.', 'Il faisait beau, alors nous sommes allées à la plage.'], w: 'Décor → imparfait ; action → passé composé.' },
+        { k: 't', i: 'Mets la phrase au passé (habitude).', f: 'Le dimanche, nous déjeunons chez mes grands-parents.', a: ['Le dimanche, nous déjeunions chez mes grands-parents.'], w: 'Habitude → imparfait.' },
+        { k: 't', i: 'Relie les deux phrases avec « parce que » (plus-que-parfait).', f: 'Elle était fatiguée. La nuit d’avant, elle a mal dormi.', a: ['Elle était fatiguée parce qu’elle avait mal dormi.', 'Elle était fatiguée parce qu’elle avait mal dormi la nuit d’avant.'], w: 'La cause est antérieure → plus-que-parfait.' }
+      ]
     }
+  ]
+  ,
+  // Séances de révision (examen écrit 2) : thèmes de grammaire, temps pour les phrases et les cartes, types d’hypothèses et de transformations.
+  revisions: [
+    { id: 'rv1', name: 'Les temps du récit', desc: 'Imparfait, passé composé et plus-que-parfait · marqueurs temporels (depuis, il y a, pendant)', topics: ['recit', 'pqp', 'temps'], tenses: ['imp', 'pc', 'pqp'] },
+    { id: 'rv2', name: 'Le futur antérieur et la chronologie', desc: 'Futur antérieur · antériorité, simultanéité, postériorité · connecteurs du récit', topics: ['futant', 'antpost', 'chronologie'], tenses: ['futa', 'fut'] },
+    { id: 'rv3', name: 'Le conditionnel et l’hypothèse au passé', desc: 'Conditionnel présent et passé · si + plus-que-parfait · regret et reproche', topics: ['regret', 'conseil'], tenses: ['cond', 'condp'], hip: [2, 3, 4] },
+    { id: 'rv4', name: 'Le subjonctif ou l’indicatif', desc: 'Obligation, souhait, but, doute et sentiments', topics: ['subjind', 'obligation', 'souhait', 'but'], tenses: ['subj'] },
+    { id: 'rv5', name: 'La concession et les connecteurs', desc: 'Bien que, même si, malgré, pourtant, cependant · opposition, cause, conséquence', topics: ['concession', 'opposition', 'cause', 'consequence'] },
+    { id: 'rv6', name: 'Le discours indirect et le participe présent', desc: 'Discours indirect au présent et au passé · participe présent et gérondif', topics: ['discours', 'partger'], tenses: ['ger'], tr: ['indirecto'] },
+    { id: 'rv7', name: 'Les pronoms', desc: 'EN et Y · doubles pronoms · relatifs composés · indéfinis', topics: ['eny', 'doubles', 'relcomposes', 'indefb1'], tr: ['pronombre'] },
+    { id: 'rv8', name: 'La voix passive et la place des adjectifs', desc: 'Forme passive à tous les temps · adjectifs avant ou après le nom', topics: ['passive', 'adjectifs'] },
+    { id: 'rvx', name: 'Révision générale', desc: 'Un peu de tout, comme le jour de l’examen (20 exercices)', all: true, n: 20 }
   ]
 };
 // Identifiants des exercices : <thème>-<numéro>

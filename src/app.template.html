@@ -800,6 +800,11 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
       </div>
       <div class="card-pad" id="h-done" hidden style="display:grid;gap:12px"></div>
     </div>
+    <div class="card card-pad" id="h-rev" style="display:grid;gap:12px">
+      <h2 class="h2">Révision de l’examen écrit 2</h2>
+      <p class="intro" style="margin:0">Les thèmes proposés par la professeure pour réviser. Chaque séance mélange grammaire, phrases à conjuguer, cartes et transformations, avec la correction tout de suite. Les exercices changent à chaque fois et ceux que tu rates reviennent la fois suivante.</p>
+      <div class="g-topics" id="h-revlist"></div>
+    </div>
     <div class="card card-pad" style="display:grid;gap:14px">
       <h2 class="h2">Tes erreurs fréquentes</h2>
       <div id="h-errs" class="errs"></div>
@@ -1068,7 +1073,7 @@ button.chip.kind[aria-pressed="true"] { border-color: var(--accent); }
 
   /* ---------- Progreso (cuenta → db; navegador como respaldo) ---------- */
   const LS = 'atelier-conj-v1';
-  const blank = () => ({ v: 1, updated: 0, forms: {}, uso: {}, trap: { ok: 0, n: 0 }, tr: { ok: 0, n: 0 }, hip: { ok: 0, n: 0 }, dict: { ok: 0, n: 0 }, wr: { n: 0 }, srs: {}, seen: {}, days: {}, err: {}, errEx: {}, conf: {}, text: {}, gen: [], exam: '', goal: 40, gram: {}, gseen: {}, voc: {}, vseen: {}, ds: {} });
+  const blank = () => ({ v: 1, updated: 0, forms: {}, uso: {}, trap: { ok: 0, n: 0 }, tr: { ok: 0, n: 0 }, hip: { ok: 0, n: 0 }, dict: { ok: 0, n: 0 }, wr: { n: 0 }, srs: {}, seen: {}, days: {}, err: {}, errEx: {}, conf: {}, text: {}, gen: [], exam: '', goal: 40, gram: {}, gseen: {}, voc: {}, vseen: {}, ds: {}, rev: {} });
   let P = blank();
   try { const raw = localStorage.getItem(LS); if (raw) P = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
   const fixP = () => { const b = blank(); for (const k of Object.keys(b)) if (P[k] == null) P[k] = b[k]; };
@@ -2334,6 +2339,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     return { n, sauves, risque };
   }
   function renderHoy() {
+    renderRev();
     const tk = todayKey(), done = P.days[tk] || 0;
     // examen
     const ex = $('#h-exam'); ex.replaceChildren();
@@ -2454,7 +2460,7 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
   }
   function sessionQ() {
     const q = S.qs[S.i], card = $('#h-card'); S.state = 'ask';
-    $('#h-count').textContent = `Exercice ${S.i + 1} sur ${S.qs.length}`; $('#h-pbar').style.width = (S.i / S.qs.length * 100) + '%';
+    $('#h-count').textContent = (S.rev ? REV[S.rev].name + ' · ' : '') + `Exercice ${S.i + 1} sur ${S.qs.length}`; $('#h-pbar').style.width = (S.i / S.qs.length * 100) + '%';
     $('#h-next').textContent = 'Vérifier';
     const sheet = $('#h-sheet'); sheet.className = 'sheet' + (q.t ? ' tense' : ''); if (q.t) setTense(sheet, q.t); else sheet.removeAttribute('style');
     let focusEl = null;
@@ -2535,14 +2541,59 @@ Réponds UNIQUEMENT avec un tableau JSON : [{"s": "phrase avec [infinitif]", "t"
     const LBL = { form: 'Cartes', frase: 'Phrases', tr: 'Transformations', hip: 'Hypothèses', trampa: 'Piège', gram: 'Grammaire', voc: 'Vocabulaire' };
     const by = {}; S.res.forEach(r => { const b = by[r.q.type] || (by[r.q.type] = [0, 0]); b[1]++; if (r.ok) b[0]++; });
     $('#h-run').hidden = true; const d = $('#h-done'); d.hidden = false;
+    if (S.rev) {
+      const r = REV[S.rev], old = P.rev[r.id] || { best: 0, n: 0, times: 0 };
+      if (n) { const better = !old.n || ok / n >= old.best / old.n; P.rev[r.id] = { best: better ? ok : old.best, n: better ? n : old.n, times: (old.times || 0) + 1, last: todayKey() }; touch(); }
+      d.replaceChildren(h('h2', { class: 'h2' }, 'Révision terminée · ' + r.name), h('p', { class: 'big-score' }, `${ok}/${n}`),
+        h('div', { class: 'chips' }, Object.entries(by).map(([k, [a, m]]) => h('span', { class: 'chip', style: 'background:var(--accent-soft);color:var(--accent)' }, `${LBL[k]} ${a}/${m}`))),
+        h('p', { class: 'note', style: 'margin:0' }, n && ok === n ? 'Parfait ! Tu peux passer à une autre séance.' : 'Refais la séance : les exercices ratés reviendront, avec des exercices nouveaux.'),
+        h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => startRevision(r.id) }, 'Refaire cette séance'), h('button', { class: 'btn', type: 'button', onclick: () => { d.hidden = true; $('#h-start').hidden = false; renderHoy(); $('#h-rev').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 'Autres séances de révision')));
+      renderHoy(); if (n && ok === n) santa(); return;
+    }
     d.replaceChildren(h('h2', { class: 'h2' }, 'Séance terminée'), h('p', { class: 'big-score' }, `${ok}/${n}`),
       h('div', { class: 'chips' }, Object.entries(by).map(([k, [a, m]]) => h('span', { class: 'chip', style: 'background:var(--accent-soft);color:var(--accent)' }, `${LBL[k]} ${a}/${m}`))),
       h('p', { class: 'note', style: 'margin:0' }, (P.days[todayKey()] || 0) >= P.goal ? 'Objectif quotidien atteint !' : `Il te manque ${P.goal - (P.days[todayKey()] || 0)} réponses pour l’objectif du jour.`),
       h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: startSession }, 'Autre séance'), h('button', { class: 'btn', type: 'button', onclick: () => { d.hidden = true; $('#h-start').hidden = false; renderHoy(); } }, 'Retour')));
     renderHoy(); if (n && ok === n) santa();
   }
-  function startSession() { S.qs = buildSession(); S.i = 0; S.res = []; $('#h-start').hidden = true; $('#h-done').hidden = true; $('#h-run').hidden = false; sessionQ(); }
+  function startSession() { S.rev = null; S.qs = buildSession(); S.i = 0; S.res = []; $('#h-start').hidden = true; $('#h-done').hidden = true; $('#h-run').hidden = false; sessionQ(); }
   $('#h-go').onclick = startSession;
+  // Séances de révision (BANK3.revisions)
+  const REV = Object.fromEntries((BANK3.revisions || []).map(r => [r.id, r]));
+  function buildRevision(r) {
+    const R = BANK3.revisions, tops = r.all ? shuffle([...new Set(R.flatMap(x => x.topics || []))]) : r.topics;
+    const tenses = r.all ? [...new Set(R.flatMap(x => x.tenses || []))] : (r.tenses || []), N = r.n || 15, qs = [], seen = new Set();
+    const nf = tenses.length ? (r.all ? 3 : 2) : 0;
+    for (let tries = 0; qs.length < nf && tries < 400; tries++) {
+      const t = pick(tenses), v = pick(E.VERBS); if (!E.available(v, t)) continue; const p = pick(E.personsFor(t)), k = key(v, t, p);
+      if (seen.has(k)) continue; seen.add(k); qs.push({ type: 'form', v, t, p, g: rg(v, t) });
+    }
+    if (tenses.length) freshPick(B.frases.filter(f => tenses.includes(f.t)), it => ({ type: 'frase', it }), 3, { maxFail: 1 }).forEach(it => qs.push({ type: 'frase', it, t: it.t }));
+    const hk = r.all ? [1, 2, 3, 4] : r.hip;
+    if (hk) freshPick(B2.hipotesis.filter(x => hk.includes(+x.k)), it => ({ type: 'hip', it }), 2, { maxFail: 1 }).forEach(it => qs.push({ type: 'hip', it }));
+    const tk = r.all ? Object.keys(KINDS) : r.tr;
+    if (tk) freshPick(B2.transform.filter(x => tk.includes(x.k)), it => ({ type: 'tr', it }), 2, { maxFail: 1 }).forEach(it => qs.push({ type: 'tr', it }));
+    if (r.all) freshPick(B.trampas, it => ({ type: 'trampa', it }), 2).forEach(it => qs.push({ type: 'trampa', it }));
+    // Grammaire : le reste, réparti à tour de rôle entre les thèmes de la séance.
+    const pools = tops.map(id => (BANK3.topics.find(t => t.id === id) || { ex: [] }).ex).map(ex => freshPick(ex, it => ({ type: 'gram', it }), N, { maxFail: 2, seen: x => P.gseen[x.id] }));
+    for (let i = 0; qs.length < N && pools.some(x => x.length); i++) { const pl = pools[i % pools.length]; if (pl.length) qs.push({ type: 'gram', it: pl.shift() }); }
+    return shuffle(qs);
+  }
+  function startRevision(id) {
+    S.rev = id; S.qs = buildRevision(REV[id]); S.i = 0; S.res = [];
+    $('#h-start').hidden = true; $('#h-done').hidden = true; $('#h-run').hidden = false;
+    $('#h-session').scrollIntoView({ behavior: 'smooth', block: 'start' }); sessionQ();
+  }
+  function renderRev() {
+    const list = $('#h-revlist'); if (!list) return;
+    list.replaceChildren(...(BANK3.revisions || []).map(r => {
+      const st = P.rev[r.id], pct = st && st.n ? Math.round(st.best / st.n * 100) : 0;
+      return h('button', { type: 'button', class: 'g-topic' + (r.all ? ' mix' : ''), 'data-rev': r.id, onclick: () => startRevision(r.id) },
+        h('b', {}, r.name), h('small', {}, r.desc),
+        h('span', { class: 'g-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${pct}%` })),
+        h('small', {}, st ? `Meilleur score : ${st.best} / ${st.n} · faite ${st.times} fois` : 'Pas encore faite'));
+    }));
+  }
   $('#h-next').onclick = () => sessionNext();
   $('#h-stop').onclick = () => { if (S.res.length) sessionEnd(); else { $('#h-run').hidden = true; $('#h-start').hidden = false; } };
 

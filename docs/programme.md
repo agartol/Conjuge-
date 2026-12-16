@@ -54,6 +54,10 @@ Projet: podcast avec l'IA (« Podcast + IA »), présentations les 24 et 26/11/2
 
 Léxico del libro en general: la ville, les espaces verts, le logement, les normes · les relations et le caractère · le monde du travail, les droits · l’engagement, l’activisme, la solidarité · la santé, le handicap, l’état psychologique · les nouvelles technologies, les réseaux sociaux, la science · les loisirs · les musées, l’architecture, les arts plastiques, l’art urbain · les moyens de communication, les médias · l’écologie, le climat · le voyage.
 
+## Révision examen écrit 2 (entrada del blog leída el 16/12/2026)
+Temas: plus-que-parfait · marqueurs temporels · voix passive · place des adjectifs · EN et Y · concession · connecteurs pour organiser un discours · subjonctif (obligation, souhait, but, doute, sentiments) · participe présent · discours indirect au présent et au passé · conditionnel présent et passé · hypothèse au passé · indéfinis · doubles pronoms · temps du récit (imparfait, passé composé, plus-que-parfait) · antériorité, simultanéité, postériorité · relatifs composés · futur antérieur.
+En la web (16/12): 9 séances de révision en Aujourd’hui (`BANK3.revisions`) y dos temas nuevos, « Le futur antérieur » y « Les temps du récit ».
+
 ## Lo que falta en la web (revisión del 10/12/2026)
 Comparado el temario del blog con los temas de la web (Pronoms 10, Connecteurs 7, La phrase 7, Exprimer une idée 4, Révision A1-A2 12; vocabulario 19 temas).
 
